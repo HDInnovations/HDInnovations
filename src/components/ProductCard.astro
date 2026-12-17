@@ -25,7 +25,7 @@ const { item } = Astro.props;
         </div>
         <p class="card__tagline">{item.tagline}</p>
         <div class="card__foot">
-            {item.comingSoon ? <span class="card__soon">In the works</span> : <PriceTag item={item} />}
+            {item.comingSoon ? <span class="card__soon">In the works</span> : <PriceTag item={item} badge={false} />}
             <span class="card__more">
                 Details <Icon name="arrowRight" size={16} />
             </span>

@@ -110,7 +110,7 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
             <div class="buybar" style={`--accent: ${item.accent}`}>
                 <div class="buybar__price">
                     <span class="buybar__title">{item.title}</span>
-                    <PriceTag item={item} />
+                    <PriceTag item={item} badge={false} />
                 </div>
                 <BuyButton item={item} />
             </div>
@@ -354,10 +354,6 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
             flex-direction: column;
             gap: 2px;
             min-width: 0;
-        }
-
-        .buybar__price :global(.badge) {
-            display: none;
         }
 
         .buybar__title {

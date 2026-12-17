@@ -6,9 +6,11 @@ import { money, type Item } from '../lib/store';
 interface Props {
     item: Item;
     size?: 'md' | 'lg';
+    /** The "15% off" badge; off where the offer is already shown nearby. */
+    badge?: boolean;
 }
 
-const { item, size = 'md' } = Astro.props;
+const { item, size = 'md', badge = true } = Astro.props;
 const { price, salePrice, offer } = item;
 ---
 
@@ -20,7 +22,7 @@ const { price, salePrice, offer } = item;
             <span class:list={['price', `price--${size}`]} data-ends={offer.endsAt}>
                 {money(salePrice)}
                 <span class="price__was">{money(price)}</span>
-                <span class="badge badge--sale">{offer.label}</span>
+                {badge && <span class="badge badge--sale">{offer.label}</span>}
             </span>
             {offer.endsAt && (
                 <span class:list={['price', `price--${size}`]} data-after={offer.endsAt} hidden>
