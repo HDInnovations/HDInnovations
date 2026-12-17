@@ -1,0 +1,379 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { CONTACT, href } from '../lib/paths';
+import { store } from '../lib/store';
+
+interface Props {
+    title?: string;
+    description?: string;
+    /** An absolute URL for link previews. */
+    image?: string | null;
+}
+
+const { items, promotion } = await store();
+const fallbackImage = items.find((item) => item.cover && !item.comingSoon)?.cover ?? null;
+const {
+    title,
+    description = 'Installers and add-ons for UNIT3D, the private tracker software, from the people who make it.',
+    image = fallbackImage,
+} = Astro.props;
+const fullTitle = title ? `${title} · HDInnovations` : 'HDInnovations · Installers and add-ons for UNIT3D';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href={href('favicon.ico')} />
+        <meta name="theme-color" content="#07080c" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="HDInnovations" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        {image && <meta property="og:image" content={image} />}
+        <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    </head>
+    <body>
+        {
+            promotion && (
+                <div class="promo" data-ends={promotion.endsAt}>
+                    <div class="container promo__inner">
+                        <Icon name="tag" size={16} />
+                        <span>
+                            <strong>{promotion.label}</strong> {promotion.scope} with code <code class="promo__code">{promotion.code}</code>
+                            <span class="promo__note">(already applied at checkout)</span>
+                        </span>
+                        {promotion.endsAt && (
+                            <span class="promo__timer">
+                                <Icon name="clock" size={15} />
+                                <span data-countdown={promotion.endsAt}>ending soon</span>
+                            </span>
+                        )}
+                    </div>
+                </div>
+            )
+        }
+
+        <header class="header">
+            <div class="container header__inner">
+                <a class="brand" href={href()}>
+                    <img src={href('logo.png')} alt="" width="32" height="32" />
+                    <span>HDInnovations</span>
+                </a>
+                <nav class="nav" aria-label="Main">
+                    <a href={href('#products')}>Products</a>
+                    <a href={href('#how')}>How it works</a>
+                    <a href={href('#faq')}>FAQ</a>
+                    <a href={href('donate/')}>Donate</a>
+                </nav>
+                <div class="header__actions">
+                    <a class="icon-link" href={CONTACT.github} aria-label="HDInnovations on GitHub">
+                        <Icon name="github" />
+                    </a>
+                    <a class="btn btn--primary btn--small" href={href('#products')}>
+                        Shop <Icon name="arrowRight" />
+                    </a>
+                    <details class="menu">
+                        <summary aria-label="Menu"><Icon name="menu" /></summary>
+                        <nav class="menu__panel" aria-label="Main">
+                            <a href={href('#products')}>Products</a>
+                            <a href={href('#how')}>How it works</a>
+                            <a href={href('#faq')}>FAQ</a>
+                            <a href={href('donate/')}>Donate</a>
+                        </nav>
+                    </details>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <slot />
+        </main>
+
+        <footer class="footer">
+            <div class="container footer__inner">
+                <div class="footer__brand">
+                    <a class="brand" href={href()}>
+                        <img src={href('logo.png')} alt="" width="28" height="28" />
+                        <span>HDInnovations</span>
+                    </a>
+                    <p>Installers and add-ons for UNIT3D, sold through Polar.</p>
+                </div>
+                <div class="footer__links">
+                    <a href={href('#products')}>Products</a>
+                    <a href={href('#faq')}>FAQ</a>
+                    <a href={href('#terms')}>Terms</a>
+                    <a href={href('donate/')}>Donate</a>
+                    <a href={`mailto:${CONTACT.email}`}>Email</a>
+                    <a href={CONTACT.github}>GitHub</a>
+                </div>
+                <p class="footer__copy">© {year} HDInnovations. Payments by Polar.</p>
+            </div>
+        </footer>
+
+        <script>
+            import { PolarEmbedCheckout } from '@polar-sh/checkout/embed';
+
+            // Checkout opens over the page; without JavaScript the links go to Polar as normal.
+            PolarEmbedCheckout.init();
+
+            // An offer stops showing when its code expires, even before the hourly rebuild.
+            function tick() {
+                const now = Date.now();
+                for (const el of document.querySelectorAll<HTMLElement>('[data-ends]')) {
+                    const ends = Date.parse(el.dataset.ends ?? '');
+                    if (Number.isNaN(ends) || ends > now) continue;
+                    el.hidden = true;
+                    el.removeAttribute('data-ends');
+                }
+                for (const el of document.querySelectorAll<HTMLElement>('[data-after]')) {
+                    const ends = Date.parse(el.dataset.after ?? '');
+                    if (ends > now) continue;
+                    el.hidden = false;
+                    el.removeAttribute('data-after');
+                }
+                for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-href-after]')) {
+                    const [when, url] = (link.dataset.hrefAfter ?? '').split('|');
+                    if (Date.parse(when ?? '') > now || !url) continue;
+                    link.href = url;
+                    link.removeAttribute('data-href-after');
+                }
+                for (const el of document.querySelectorAll<HTMLElement>('[data-countdown]')) {
+                    const left = Date.parse(el.dataset.countdown ?? '') - now;
+                    if (Number.isNaN(left) || left <= 0) continue;
+                    const d = Math.floor(left / 86_400_000);
+                    const h = Math.floor(left / 3_600_000) % 24;
+                    const m = Math.floor(left / 60_000) % 60;
+                    const s = Math.floor(left / 1000) % 60;
+                    el.textContent = d > 0 ? `ends in ${d}d ${h}h` : `ends in ${h}h ${m}m ${String(s).padStart(2, '0')}s`;
+                }
+            }
+            tick();
+            setInterval(tick, 1000);
+
+            // Copy buttons: <button data-copy="text">.
+            document.addEventListener('click', async (event) => {
+                const button = (event.target as Element).closest<HTMLButtonElement>('button[data-copy]');
+                if (!button) return;
+                await navigator.clipboard.writeText(button.dataset.copy ?? '');
+                button.dataset.copied = '';
+                setTimeout(() => delete button.dataset.copied, 1600);
+            });
+
+            // Close the mobile menu after following one of its links.
+            document.querySelector('.menu__panel')?.addEventListener('click', () => {
+                document.querySelector<HTMLDetailsElement>('details.menu')?.removeAttribute('open');
+            });
+        </script>
+    </body>
+</html>
+
+<style>
+    .promo {
+        position: relative;
+        background: linear-gradient(90deg, rgb(59 130 246 / 0.22), rgb(139 92 246 / 0.22));
+        border-bottom: 1px solid rgb(139 92 246 / 0.3);
+        font-size: 14px;
+    }
+
+    .promo__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 14px;
+        min-height: 42px;
+        padding-block: 8px;
+        text-align: center;
+    }
+
+    .promo__code {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.1);
+        border: 1px dashed rgb(255 255 255 / 0.3);
+        font-weight: 600;
+    }
+
+    .promo__note {
+        color: var(--muted);
+    }
+
+    .promo__timer {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font: 600 13px/1 var(--mono);
+        color: #c4b5fd;
+    }
+
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgb(7 8 12 / 0.72);
+        backdrop-filter: saturate(160%) blur(16px);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        height: 68px;
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+    }
+
+    .nav {
+        display: flex;
+        gap: 28px;
+        margin-right: auto;
+        font-size: 15px;
+        color: var(--muted);
+    }
+
+    .nav a:hover,
+    .footer__links a:hover {
+        color: var(--text);
+    }
+
+    .header__actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-left: auto;
+    }
+
+    .icon-link {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        color: var(--muted);
+    }
+
+    .icon-link:hover {
+        color: var(--text);
+        background: rgb(255 255 255 / 0.06);
+    }
+
+    .menu {
+        display: none;
+        position: relative;
+    }
+
+    .menu summary {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .menu__panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        display: flex;
+        flex-direction: column;
+        min-width: 200px;
+        padding: 8px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-2);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow);
+    }
+
+    .menu__panel a {
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+
+    .menu__panel a:hover {
+        background: rgb(255 255 255 / 0.06);
+    }
+
+    .footer {
+        margin-top: 64px;
+        border-top: 1px solid var(--border);
+        background: rgb(255 255 255 / 0.015);
+    }
+
+    .footer__inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px 48px;
+        padding-block: 48px;
+    }
+
+    .footer__brand p {
+        margin-top: 12px;
+        color: var(--dim);
+        font-size: 14px;
+    }
+
+    .footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .footer__copy {
+        grid-column: 1 / -1;
+        color: var(--dim);
+        font-size: 13px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+        .nav,
+        .icon-link {
+            display: none;
+        }
+
+        .menu {
+            display: block;
+        }
+
+        .footer__inner {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .promo__note {
+            display: none;
+        }
+    }
+</style>

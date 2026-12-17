@@ -1,0 +1,35 @@
+---
+// Opens Polar's checkout over the page (see Base.astro); a plain link to Polar without JavaScript.
+import Icon from './Icon.astro';
+import type { Item } from '../lib/store';
+
+interface Props {
+    item: Item;
+    label?: string;
+    size?: 'small' | 'large';
+    block?: boolean;
+}
+
+const { item, label = 'Buy now', size, block = false } = Astro.props;
+const classes = ['btn', 'btn--accent', size && `btn--${size}`, block && 'btn--block'];
+const after = item.offer?.endsAt && item.plainCheckoutUrl ? `${item.offer.endsAt}|${item.plainCheckoutUrl}` : undefined;
+---
+
+{
+    item.comingSoon || !item.checkoutUrl ? (
+        <span class:list={classes} aria-disabled="true">
+            <Icon name="clock" /> Coming soon
+        </span>
+    ) : (
+        <a
+            class:list={classes}
+            href={item.checkoutUrl}
+            data-polar-checkout
+            data-polar-checkout-theme="dark"
+            data-href-after={after}
+            style={`--accent: ${item.accent}`}
+        >
+            <Icon name="cart" /> {label}
+        </a>
+    )
+}

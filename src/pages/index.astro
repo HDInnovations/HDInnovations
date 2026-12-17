@@ -1,0 +1,588 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { CONTACT } from '../lib/paths';
+import { bySection, store } from '../lib/store';
+
+const { items } = await store();
+const products = bySection(items, 'products');
+const available = products.filter((item) => !item.comingSoon);
+const showcase = available.filter((item) => item.cover).slice(0, 3);
+
+const faq = [
+    {
+        q: 'What do I get when I buy?',
+        a: 'Polar emails you a license key and a download for your server, x86_64 or ARM64. Both stay in your Polar customer portal, so you can come back for them any time.',
+    },
+    {
+        q: 'What do I need to run an installer?',
+        a: 'A server you can use sudo on, and for the add-ons, a working UNIT3D site. Each download comes with its own guide that walks through everything before you start.',
+    },
+    {
+        q: 'Can I move my license to a new server?',
+        a: 'Yes. Release the key on the old server with the installer\'s release-license command, or deactivate it in your Polar customer portal, then activate it on the new one.',
+    },
+    {
+        q: 'Do you take custom coding work?',
+        a: 'Yes. Features, fixes and theme work for UNIT3D are all quoted per job. Reach out by email or Discord with what you need.',
+    },
+    {
+        q: 'Can you migrate my tracker from another platform?',
+        a: 'Yes. I migrate trackers from Gazelle, U-232 and XBTIT to UNIT3D. Get in touch for a quote.',
+    },
+    {
+        q: 'I have a question before I buy. How do I reach you?',
+        a: 'Email hdinnovations@protonmail.com, or send a friend request to HDVinnie on Discord.',
+    },
+    {
+        q: 'How do I pay?',
+        a: 'All payments go through Polar, which takes care of the payment, your receipt and any sales tax. Every purchase is a one-time payment, never a subscription. You can also donate in crypto on the donate page.',
+    },
+];
+---
+
+<Base>
+    <section class="hero">
+        <div class="container hero__inner">
+            <div class="hero__copy">
+                <span class="eyebrow">Installers &amp; add-ons for UNIT3D</span>
+                <h1>
+                    Everything your tracker needs, <span class="gradient-text">installed with one command.</span>
+                </h1>
+                <p class="hero__lead">
+                    Tested installers and add-ons for UNIT3D, from the people who build it. Check out with Polar,
+                    get your key and download by email, run it on your server, done.
+                </p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary btn--large" href="#products">Browse products <Icon name="arrowRight" /></a>
+                    <a class="btn btn--ghost btn--large" href="#contact">Ask a question</a>
+                </div>
+                <ul class="hero__facts">
+                    <li><Icon name="sparkles" size={16} /> {available.length} products ready</li>
+                    <li><Icon name="terminal" size={16} /> x86_64 &amp; ARM64 Linux</li>
+                    <li><Icon name="shield" size={16} /> Secure checkout by Polar</li>
+                </ul>
+            </div>
+            <div class="hero__stack" aria-hidden="true">
+                {
+                    showcase.map((item, index) => (
+                        <div class="hero__card" style={`--i: ${index}; --accent: ${item.accent}`}>
+                            <Cover item={item} sizes="560px" eager={index === 0} />
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section__head">
+                <span class="eyebrow">Products</span>
+                <h2 class="section__title">Pick what your tracker is missing</h2>
+                <p class="section__text">
+                    Each one is a single program that sets itself up on your server, checks its work, and can be
+                    removed just as cleanly.
+                </p>
+            </div>
+            <div class="grid">
+                {products.map((item) => <ProductCard item={item} />)}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--alt" id="how">
+        <div class="container how">
+            <div class="section__head">
+                <span class="eyebrow">How it works</span>
+                <h2 class="section__title">From checkout to running in three steps</h2>
+            </div>
+            <ol class="steps">
+                <li class="step">
+                    <span class="step__icon"><Icon name="cart" size={22} /></span>
+                    <h3>Check out with Polar</h3>
+                    <p>Pay right here on the page. Polar handles the payment, the receipt and any sales tax.</p>
+                </li>
+                <li class="step">
+                    <span class="step__icon"><Icon name="key" size={22} /></span>
+                    <h3>Get your key and download</h3>
+                    <p>Your license key and download arrive by email, and stay in your Polar customer portal.</p>
+                </li>
+                <li class="step">
+                    <span class="step__icon"><Icon name="terminal" size={22} /></span>
+                    <h3>Run one command</h3>
+                    <p>Unpack it on your server and run the installer. It asks for your key, then does the rest.</p>
+                </li>
+            </ol>
+            <div class="terminal" aria-label="Example: installing UNIT3D Announce">
+                <div class="terminal__bar"><span></span><span></span><span></span></div>
+                <pre><code><span class="t-dim"># on your server</span>
+<span class="t-ps">$</span> tar -xzf unit3d-announce-installer-*.tar.gz
+<span class="t-ps">$</span> cd unit3d-announce-installer-*/
+<span class="t-ps">$</span> sudo ./unit3d-announce-install</code></pre>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="custom">
+                <div class="custom__copy">
+                    <span class="eyebrow">Custom work</span>
+                    <h2 class="section__title">Need something built for you?</h2>
+                    <p class="section__text">
+                        Custom features, fixes and themes for UNIT3D, or a migration from Gazelle, U-232 or XBTIT.
+                        Tell me what you need and I will send you a quote.
+                    </p>
+                </div>
+                <div class="custom__actions">
+                    <a class="btn btn--primary btn--large" href={`mailto:${CONTACT.email}`}>
+                        <Icon name="mail" /> Email me
+                    </a>
+                    <button class="btn btn--ghost btn--large" type="button" data-copy={CONTACT.discord}>
+                        <Icon name="chat" /> Discord: <span class="mono">{CONTACT.discord}</span>
+                        <span class="copied">Copied</span>
+                    </button>
+                    <p class="custom__hint">Send a friend request on Discord, or email <span class="mono">{CONTACT.email}</span>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container faq">
+            <div class="section__head">
+                <span class="eyebrow">FAQ</span>
+                <h2 class="section__title">Questions, answered</h2>
+            </div>
+            <div class="faq__list">
+                {
+                    faq.map(({ q, a }) => (
+                        <details class="faq__item">
+                            <summary>
+                                {q}
+                                <span class="faq__plus" aria-hidden="true" />
+                            </summary>
+                            <p>{a}</p>
+                        </details>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--tight" id="terms">
+        <div class="container">
+            <div class="terms">
+                <h2>Purchase terms</h2>
+                <p>
+                    All sales are final, with no refunds, so please contact me with any questions before you buy. All
+                    purchases are processed by Polar.sh and are for your own use only: do not resell, share or
+                    redistribute any product or service bought from HDInnovations.
+                </p>
+            </div>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .hero {
+        padding-block: 88px 40px;
+    }
+
+    .hero__inner {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 56px;
+    }
+
+    .hero__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 5.6vw, 68px);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+    }
+
+    .hero__lead {
+        max-width: 560px;
+        color: var(--muted);
+        font-size: 19px;
+    }
+
+    .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero__facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--dim);
+        font-size: 14px;
+    }
+
+    .hero__facts li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .hero__facts :global(svg) {
+        color: var(--brand-1);
+    }
+
+    .hero__stack {
+        position: relative;
+        aspect-ratio: 16 / 12;
+        perspective: 1600px;
+    }
+
+    .hero__card {
+        position: absolute;
+        width: 86%;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        box-shadow:
+            0 40px 90px -30px rgb(0 0 0 / 0.9),
+            0 0 0 1px rgb(255 255 255 / 0.02),
+            0 30px 80px -40px var(--accent);
+        transform: rotateY(-14deg) rotateX(6deg) rotateZ(-1deg);
+        animation: float 9s ease-in-out infinite;
+        animation-delay: calc(var(--i) * -3s);
+    }
+
+    .hero__card:nth-child(1) {
+        top: 0;
+        right: 0;
+        z-index: 3;
+    }
+
+    .hero__card:nth-child(2) {
+        top: 22%;
+        right: 10%;
+        z-index: 2;
+        filter: brightness(0.55);
+    }
+
+    .hero__card:nth-child(3) {
+        top: 44%;
+        right: 20%;
+        z-index: 1;
+        filter: brightness(0.3);
+    }
+
+    @keyframes float {
+        50% {
+            translate: 0 -10px;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .section--alt {
+        background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.02) 20%, rgb(255 255 255 / 0.02) 80%, transparent);
+    }
+
+    .section--tight {
+        padding-block: 24px 48px;
+    }
+
+    .how {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 64px;
+        align-items: center;
+    }
+
+    .how .section__head {
+        grid-column: 1 / -1;
+        margin-bottom: 8px;
+    }
+
+    .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 18px;
+        row-gap: 4px;
+        padding: 20px 22px;
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+
+    .step__icon {
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgb(59 130 246 / 0.2), rgb(139 92 246 / 0.2));
+        border: 1px solid rgb(139 92 246 / 0.3);
+        color: #c4b5fd;
+    }
+
+    .step h3 {
+        font-size: 18px;
+        font-weight: 700;
+        align-self: end;
+    }
+
+    .step p {
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .terminal {
+        border-radius: var(--radius);
+        background: #05060a;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .terminal__bar {
+        display: flex;
+        gap: 8px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        background: rgb(255 255 255 / 0.03);
+    }
+
+    .terminal__bar span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #3f3f46;
+    }
+
+    .terminal pre {
+        margin: 0;
+        padding: 22px 24px 26px;
+        overflow-x: auto;
+        font: 14px/1.9 var(--mono);
+        color: #e4e4e7;
+    }
+
+    .terminal code {
+        font-size: inherit;
+    }
+
+    .t-dim {
+        color: var(--dim);
+    }
+
+    .t-ps {
+        color: #a78bfa;
+        user-select: none;
+    }
+
+
+    .custom {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 40px;
+        align-items: center;
+        padding: 56px;
+        border-radius: 28px;
+        background:
+            radial-gradient(600px 300px at 0% 0%, rgb(59 130 246 / 0.18), transparent 70%),
+            radial-gradient(600px 300px at 100% 100%, rgb(139 92 246 / 0.18), transparent 70%),
+            var(--surface);
+        border: 1px solid var(--border-strong);
+    }
+
+    .custom__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .custom__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .custom__actions .btn {
+        width: 100%;
+    }
+
+    .copied {
+        display: none;
+        color: var(--good);
+    }
+
+    [data-copied] .copied {
+        display: inline;
+    }
+
+    .custom__hint {
+        color: var(--dim);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .faq {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 48px;
+        align-items: start;
+    }
+
+    .faq .section__head {
+        position: sticky;
+        top: 110px;
+    }
+
+    .faq__list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .faq__item {
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition: border-color 0.2s ease;
+    }
+
+    .faq__item[open] {
+        border-color: var(--border-strong);
+    }
+
+    .faq__item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 22px;
+        font-weight: 600;
+        font-size: 17px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .faq__item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq__plus {
+        position: relative;
+        flex: none;
+        width: 14px;
+        height: 14px;
+    }
+
+    .faq__plus::before,
+    .faq__plus::after {
+        content: '';
+        position: absolute;
+        inset: 6px 0 auto;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--muted);
+        transition: transform 0.2s ease;
+    }
+
+    .faq__plus::after {
+        transform: rotate(90deg);
+    }
+
+    .faq__item[open] .faq__plus::after {
+        transform: rotate(0);
+    }
+
+    .faq__item p {
+        padding: 0 22px 22px;
+        color: var(--muted);
+    }
+
+    .terms {
+        padding: 28px 32px;
+        border-radius: var(--radius-sm);
+        border: 1px dashed var(--border-strong);
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .terms h2 {
+        margin-bottom: 10px;
+        color: var(--text);
+        font-size: 18px;
+    }
+
+    @media (max-width: 1100px) {
+        .grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .hero__inner,
+        .how,
+        .custom,
+        .faq {
+            grid-template-columns: 1fr;
+        }
+
+        .hero__stack {
+            max-width: 560px;
+            width: 100%;
+            margin-inline: auto;
+        }
+
+        .faq .section__head {
+            position: static;
+        }
+
+        .custom {
+            padding: 32px 24px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding-block: 64px;
+        }
+
+        .hero {
+            padding-top: 48px;
+        }
+    }
+</style>

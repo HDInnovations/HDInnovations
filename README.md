@@ -1,3 +1,53 @@
-# HDInnovations — UNIT3D Services & Products
+# HDInnovations
 
-A compact, single-page site for HDInnovations built with plain HTML, a single BEM-style CSS file, and a dash of Alpine.js for interactivity.
+The store for HDInnovations' UNIT3D installers and add-ons: <https://hdinnovations.github.io/HDInnovations/>
+
+Polar is the source of truth. Every build reads the products, prices, descriptions, covers,
+checkout links and discount codes from Polar, so the site keeps itself up to date:
+
+- **New or changed product:** shows up on the next build, with its Polar description and cover.
+- **Discount code:** a code with a start or end date, or a usage limit, appears on its own. The site
+  shows the discounted price, applies the code at checkout and counts down in a banner. When the code
+  ends, the page goes back to the normal price, even before the next build.
+- **Checkout:** opens over the page with Polar's embedded checkout. Without JavaScript, the links go
+  to Polar as normal.
+
+GitHub Actions rebuilds the site on every push to `main`, every hour, and from the Actions tab
+(**Deploy → Run workflow**) when you want a change live right away.
+
+## What Polar doesn't know
+
+[`src/lib/catalog.ts`](src/lib/catalog.ts) holds what the site needs beyond Polar, keyed by the
+product's name in Polar: its title on the site, section (products, support or donate), order, colour,
+and whether it is **coming soon** (shown, but not for sale). A product that isn't listed still
+appears, under Products, titled from its name.
+
+Every product that is for sale needs a checkout link of its own in Polar (**Products → Checkout
+Links**, with only that product). The build stops with a clear error if one is missing, rather than
+showing a product nobody can buy.
+
+The description's first line, in bold, becomes the product's tagline on the site; the rest is its
+product page.
+
+## Setup
+
+1. **Polar token.** In Polar, under **Settings → Developers**, create an organization access token
+   with only these read scopes: `products:read`, `checkout_links:read`, `discounts:read`. It never
+   leaves the build.
+2. **GitHub secret.** Add the token as the repository secret `POLAR_ACCESS_TOKEN`
+   (**Settings → Secrets and variables → Actions**).
+3. **Pages.** Under **Settings → Pages**, set **Source** to **GitHub Actions**.
+4. **Embedded checkout.** In Polar, under **Settings → Embedding**, allow
+   `https://hdinnovations.github.io`.
+
+## Working on it locally
+
+Needs Node 24 (`nvm install`, which reads `.nvmrc`) and [Bun](https://bun.sh).
+
+```sh
+cp .env.example .env    # then put the token in .env
+bun install
+bun run dev             # http://localhost:4321/HDInnovations/
+bun run check           # type-check
+bun run build           # the site, in dist/
+```

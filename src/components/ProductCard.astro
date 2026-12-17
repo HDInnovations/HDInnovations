@@ -1,0 +1,135 @@
+---
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import PriceTag from './PriceTag.astro';
+import { href } from '../lib/paths';
+import type { Item } from '../lib/store';
+
+interface Props {
+    item: Item;
+}
+
+const { item } = Astro.props;
+---
+
+<a class:list={['card', item.comingSoon && 'card--soon']} href={href(`products/${item.slug}/`)} style={`--accent: ${item.accent}`}>
+    <div class="card__media">
+        <Cover item={item} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
+        {item.comingSoon && <span class="badge badge--soon card__flag">Coming soon</span>}
+        {!item.comingSoon && item.offer && <span class="badge badge--sale card__flag" data-ends={item.offer.endsAt}>{item.offer.label}</span>}
+    </div>
+    <div class="card__body">
+        <div class="card__head">
+            <h3>{item.title}</h3>
+            <span class="card__name mono">{item.name}</span>
+        </div>
+        <p class="card__tagline">{item.tagline}</p>
+        <div class="card__foot">
+            {item.comingSoon ? <span class="card__soon">In the works</span> : <PriceTag item={item} />}
+            <span class="card__more">
+                Details <Icon name="arrowRight" size={16} />
+            </span>
+        </div>
+    </div>
+</a>
+
+<style>
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition:
+            transform 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+        box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    .card__media {
+        position: relative;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .card--soon .card__media :global(img) {
+        filter: saturate(0.6) brightness(0.75);
+    }
+
+    .card__flag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        backdrop-filter: blur(10px);
+        background: rgb(7 8 12 / 0.7);
+    }
+
+    .card__body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+        padding: 22px 24px 24px;
+    }
+
+    .card__head {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .card__head h3 {
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .card__name {
+        font-size: 12.5px;
+        color: var(--accent);
+        color: color-mix(in srgb, var(--accent) 75%, white);
+    }
+
+    .card__tagline {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .card__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+    }
+
+    .card__soon {
+        color: var(--dim);
+        font-weight: 600;
+    }
+
+    .card__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .card:hover .card__more {
+        color: var(--text);
+        gap: 10px;
+    }
+</style>

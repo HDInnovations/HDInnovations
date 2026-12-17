@@ -1,0 +1,53 @@
+---
+// The price, with the offer's price and the old one struck through while a code is on.
+// Once the code ends, the page swaps back to the normal price on its own.
+import { money, type Item } from '../lib/store';
+
+interface Props {
+    item: Item;
+    size?: 'md' | 'lg';
+}
+
+const { item, size = 'md' } = Astro.props;
+const { price, salePrice, offer } = item;
+---
+
+{
+    price === null ? (
+        <span class:list={['price', `price--${size}`]}>Pay what you want</span>
+    ) : offer && salePrice !== null ? (
+        <>
+            <span class:list={['price', `price--${size}`]} data-ends={offer.endsAt}>
+                {money(salePrice)}
+                <span class="price__was">{money(price)}</span>
+                <span class="badge badge--sale">{offer.label}</span>
+            </span>
+            {offer.endsAt && (
+                <span class:list={['price', `price--${size}`]} data-after={offer.endsAt} hidden>
+                    {money(price)}
+                </span>
+            )}
+        </>
+    ) : (
+        <span class:list={['price', `price--${size}`]}>{money(price)}</span>
+    )
+}
+
+<style>
+    .price--md {
+        font-size: 22px;
+    }
+
+    .price--lg {
+        font-size: 44px;
+    }
+
+    .price--lg .price__was {
+        font-size: 22px;
+    }
+
+    .price .badge {
+        align-self: center;
+        letter-spacing: 0;
+    }
+</style>
