@@ -28,6 +28,7 @@ export const CATALOG: Record<string, Entry> = {
     'unit3d-tuner-installer': { title: 'UNIT3D Tuner', order: 7, accent: '#ec4899', comingSoon: true },
     'unit3d-updater-installer': { title: 'UNIT3D Updater', order: 8, accent: '#a855f7', comingSoon: true },
     'unit3d-migrator-installer': { title: 'UNIT3D Migrator', order: 9, accent: '#84cc16', comingSoon: true },
+    'unit3d-backup-installer': { title: 'UNIT3D Backup', order: 10, accent: '#ef4444', comingSoon: true },
 
     Donation: { title: 'Donation', section: 'donate', accent: '#ec4899' },
 };
