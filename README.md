@@ -10,7 +10,7 @@ checkout links and discount codes from Polar, so the site keeps itself up to dat
   shows the discounted price, applies the code at checkout and counts down in a banner. When the code
   ends, the page goes back to the normal price, even before the next build.
 - **Checkout:** opens over the page with Polar's embedded checkout. Without JavaScript, the links go
-  to Polar as normal.
+  to Polar as normal. Either way, Polar sends the buyer to the product's thank-you page after paying.
 
 GitHub Actions rebuilds the site on every push to `main`, every hour, and from the Actions tab
 (**Deploy → Run workflow**) when you want a change live right away.
@@ -18,13 +18,15 @@ GitHub Actions rebuilds the site on every push to `main`, every hour, and from t
 ## What Polar doesn't know
 
 [`src/lib/catalog.ts`](src/lib/catalog.ts) holds what the site needs beyond Polar, keyed by the
-product's name in Polar: its title on the site, section (products, support or donate), order, colour,
+product's name in Polar: its title on the site, section (products or donate), order, colour,
 and whether it is **coming soon** (shown, but not for sale). A product that isn't listed still
 appears, under Products, titled from its name.
 
 Every product that is for sale needs a checkout link of its own in Polar (**Products → Checkout
-Links**, with only that product). The build stops with a clear error if one is missing, rather than
-showing a product nobody can buy.
+Links**, with only that product), whose **Success URL** is the product's thank-you page:
+`https://hdinnovations.github.io/HDInnovations/thanks/<product name>/`. That page has the next steps
+and the install commands. The build stops and lists every link to fix, with the exact URL to set,
+rather than showing a product nobody can buy or a buyer nowhere to go after paying.
 
 The description's first line, in bold, becomes the product's tagline on the site; the rest is its
 product page.

@@ -93,7 +93,12 @@ const { item } = Astro.props;
     .card__name {
         font-size: 12.5px;
         color: var(--accent);
-        color: color-mix(in srgb, var(--accent) 75%, white);
+    }
+
+    @supports (color: color-mix(in srgb, red, red)) {
+        .card__name {
+            color: color-mix(in srgb, var(--accent) 75%, white);
+        }
     }
 
     .card__tagline {

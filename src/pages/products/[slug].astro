@@ -209,7 +209,12 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
     .product__name {
         font-size: 14px;
         color: var(--accent);
-        color: color-mix(in srgb, var(--accent) 75%, white);
+    }
+
+    @supports (color: color-mix(in srgb, red, red)) {
+        .product__name {
+            color: color-mix(in srgb, var(--accent) 75%, white);
+        }
     }
 
     .product__tagline {

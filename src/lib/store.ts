@@ -3,6 +3,7 @@
 
 import { marked } from 'marked';
 import { CATALOG, titleFromName, type Section } from './catalog';
+import { absolute } from './paths';
 import { catalog, type Benefit, type CheckoutLink, type Discount, type Product } from './polar';
 
 export interface Offer {
@@ -22,6 +23,9 @@ export interface Item {
     order: number;
     accent: string;
     comingSoon: boolean;
+    forumPost: boolean;
+    /** The program in the download: "unit3d-rss-installer" ships "unit3d-rss-install". */
+    command: string;
     /** The description's first line, bold in Polar. */
     tagline: string;
     /** The rest of the description, as HTML. */
@@ -40,7 +44,7 @@ export interface Item {
 }
 
 export interface Store {
-    organization: { name: string; email: string | null; avatar: string | null };
+    organization: { name: string; email: string | null; avatar: string | null; portal: string };
     items: Item[];
     /** The offer shown in the site's banner: the biggest active code, if any. */
     promotion: (Offer & { scope: string }) | null;
@@ -86,17 +90,39 @@ function split(description: string): { tagline: string; rest: string } {
     return { tagline: first.trim(), rest: others.join('\n\n').trim() };
 }
 
-function checkoutLink(product: Product, links: CheckoutLink[]): CheckoutLink {
-    const own = links
-        .filter((link) => link.products.length === 1 && link.products[0]!.id === product.id)
-        .sort((a, b) => a.created_at.localeCompare(b.created_at));
-    if (!own[0]) {
-        throw new Error(
-            `Polar product "${product.name}" has no checkout link of its own. Create one in Polar ` +
-                '(Products > Checkout Links) with only this product, or mark it comingSoon in src/lib/catalog.ts.',
+/** The page Polar sends a buyer to after paying for a product. */
+export function thanksPath(slug: string): string {
+    return `thanks/${slug}/`;
+}
+
+/**
+ * The product's own checkout link. Anything wrong with it goes into `problems`, so one build
+ * lists everything to fix in Polar at once.
+ */
+function checkoutLink(product: Product, links: CheckoutLink[], problems: string[]): CheckoutLink | undefined {
+    const link = links
+        .filter((l) => l.products.length === 1 && l.products[0]!.id === product.id)
+        .sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
+    if (!link) {
+        problems.push(
+            `"${product.name}" has no checkout link of its own. Create one in Polar (Products > Checkout ` +
+                'Links) with only this product, or mark it comingSoon in src/lib/catalog.ts.',
+        );
+        return undefined;
+    }
+    // Polar's checkout (embedded or not) sends the buyer here once they have paid.
+    const thanks = absolute(thanksPath(slugOf(product.name)));
+    if (link.success_url?.replace(/[?#].*$/, '') !== thanks) {
+        problems.push(
+            `"${product.name}": set the Success URL of ${link.url} to ${thanks} ` +
+                `(it is ${link.success_url ?? 'empty'}).`,
         );
     }
-    return own[0];
+    return link;
+}
+
+function slugOf(name: string): string {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 let cached: Promise<Store> | undefined;
@@ -110,6 +136,7 @@ async function build(): Promise<Store> {
     const { organization, products, links, discounts } = await catalog();
     const now = Date.now();
     const active = discounts.filter((d) => isActive(d, now));
+    const problems: string[] = [];
 
     const items = products.map((product): Item => {
         const entry = CATALOG[product.name] ?? {};
@@ -122,8 +149,8 @@ async function build(): Promise<Store> {
         let salePrice = price;
         let checkoutUrl: string | null = null;
         let plainCheckoutUrl: string | null = null;
-        if (!comingSoon) {
-            const link = checkoutLink(product, links);
+        const link = comingSoon ? undefined : checkoutLink(product, links, problems);
+        if (link) {
             const best = price === null || !link.allow_discount_codes
                 ? undefined
                 : active
@@ -142,12 +169,14 @@ async function build(): Promise<Store> {
         return {
             id: product.id,
             name: product.name,
-            slug: product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+            slug: slugOf(product.name),
             title: entry.title ?? titleFromName(product.name),
             section: entry.section ?? 'products',
             order: entry.order ?? 100,
             accent: entry.accent ?? DEFAULT_ACCENT,
             comingSoon,
+            forumPost: entry.forumPost ?? false,
+            command: product.name.replace(/-installer$/, '-install'),
             tagline,
             body: rest ? (marked.parse(rest, { async: false }) as string) : '',
             cover: product.medias[0]?.public_url ?? null,
@@ -159,6 +188,9 @@ async function build(): Promise<Store> {
             plainCheckoutUrl,
         };
     });
+    if (problems.length > 0) {
+        throw new Error(`Fix these checkout links in Polar:\n- ${problems.join('\n- ')}`);
+    }
     items.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
     const offer = (d: Discount): Offer => ({ code: d.code!, label: offerLabel(d), endsAt: d.ends_at });
@@ -190,7 +222,12 @@ async function build(): Promise<Store> {
     const promotion = banner ? { ...offer(banner.d), scope: scope(banner.covered) } : null;
 
     return {
-        organization: { name: organization.name, email: organization.email, avatar: organization.avatar_url },
+        organization: {
+            name: organization.name,
+            email: organization.email,
+            avatar: organization.avatar_url,
+            portal: `https://polar.sh/${organization.slug}/portal`,
+        },
         items,
         promotion,
     };

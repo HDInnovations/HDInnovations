@@ -7,6 +7,11 @@ export function href(path = ''): string {
     return BASE + path.replace(/^\//, '');
 }
 
+/** The full address of a page, for links that leave the site (such as Polar's success URL). */
+export function absolute(path = ''): string {
+    return new URL(href(path), import.meta.env.SITE).toString();
+}
+
 export const CONTACT = {
     email: 'hdinnovations@protonmail.com',
     discord: 'HDVinnie',

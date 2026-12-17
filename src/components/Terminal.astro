@@ -1,0 +1,114 @@
+---
+// A terminal window showing shell commands, with a button that copies them.
+import Icon from './Icon.astro';
+
+interface Props {
+    /** Lines starting with "#" are comments; the rest are commands. */
+    lines: string[];
+    label: string;
+}
+
+const { lines, label } = Astro.props;
+const commands = lines.filter((line) => !line.startsWith('#')).join('\n');
+---
+
+<div class="terminal" role="figure" aria-label={label}>
+    <div class="terminal__bar">
+        <span></span><span></span><span></span>
+        <button class="terminal__copy" type="button" data-copy={commands} aria-label="Copy the commands">
+            <Icon name="copy" size={14} />
+            <span class="terminal__idle">Copy</span>
+            <span class="terminal__done">Copied</span>
+        </button>
+    </div>
+    <pre><code>{
+        lines.map((line) =>
+            line.startsWith('#') ? (
+                <span class="t-line t-dim">{line}</span>
+            ) : (
+                <span class="t-line"><span class="t-ps">$ </span>{line}</span>
+            ),
+        )
+    }</code></pre>
+</div>
+
+<style>
+    .terminal {
+        border-radius: var(--radius);
+        background: #05060a;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .terminal__bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px 10px 16px;
+        border-bottom: 1px solid var(--border);
+        background: rgb(255 255 255 / 0.03);
+    }
+
+    .terminal__bar > span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #3f3f46;
+    }
+
+    .terminal__copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: rgb(255 255 255 / 0.04);
+        color: var(--muted);
+        font: 600 12px/1 var(--font);
+        cursor: pointer;
+    }
+
+    .terminal__copy:hover {
+        color: var(--text);
+        background: rgb(255 255 255 / 0.08);
+    }
+
+    .terminal__done,
+    .terminal__copy[data-copied] .terminal__idle {
+        display: none;
+    }
+
+    .terminal__copy[data-copied] .terminal__done {
+        display: inline;
+        color: var(--good);
+    }
+
+    pre {
+        margin: 0;
+        padding: 20px 24px 24px;
+        overflow-x: auto;
+        font: 14px/1.9 var(--mono);
+        color: #e4e4e7;
+    }
+
+    code {
+        font-size: inherit;
+    }
+
+    .t-line {
+        display: block;
+    }
+
+    .t-dim {
+        color: var(--dim);
+    }
+
+    .t-ps {
+        color: #a78bfa;
+        user-select: none;
+    }
+</style>

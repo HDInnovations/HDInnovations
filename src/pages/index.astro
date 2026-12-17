@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Terminal from '../components/Terminal.astro';
 import { CONTACT } from '../lib/paths';
 import { bySection, store } from '../lib/store';
 
@@ -30,7 +31,7 @@ const faq = [
     },
     {
         q: 'Can you migrate my tracker from another platform?',
-        a: 'Yes. I migrate trackers from Gazelle, U-232 and XBTIT to UNIT3D. Get in touch for a quote.',
+        a: 'UNIT3D Migrator is coming soon: it moves a tracker from Gazelle, U-232 or XBTIT to UNIT3D, files, database and all. Until then, get in touch for a quote.',
     },
     {
         q: 'I have a question before I buy. How do I reach you?',
@@ -116,13 +117,15 @@ const faq = [
                     <p>Unpack it on your server and run the installer. It asks for your key, then does the rest.</p>
                 </li>
             </ol>
-            <div class="terminal" aria-label="Example: installing UNIT3D Announce">
-                <div class="terminal__bar"><span></span><span></span><span></span></div>
-                <pre><code><span class="t-dim"># on your server</span>
-<span class="t-ps">$</span> tar -xzf unit3d-announce-installer-*.tar.gz
-<span class="t-ps">$</span> cd unit3d-announce-installer-*/
-<span class="t-ps">$</span> sudo ./unit3d-announce-install</code></pre>
-            </div>
+            <Terminal
+                label="Example: installing UNIT3D Announce"
+                lines={[
+                    '# on your server',
+                    'tar -xzf unit3d-announce-installer-*.tar.gz',
+                    'cd unit3d-announce-installer-*/',
+                    'sudo ./unit3d-announce-install',
+                ]}
+            />
         </div>
     </section>
 
@@ -363,49 +366,6 @@ const faq = [
         font-size: 15px;
     }
 
-    .terminal {
-        border-radius: var(--radius);
-        background: #05060a;
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-    }
-
-    .terminal__bar {
-        display: flex;
-        gap: 8px;
-        padding: 14px 16px;
-        border-bottom: 1px solid var(--border);
-        background: rgb(255 255 255 / 0.03);
-    }
-
-    .terminal__bar span {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: #3f3f46;
-    }
-
-    .terminal pre {
-        margin: 0;
-        padding: 22px 24px 26px;
-        overflow-x: auto;
-        font: 14px/1.9 var(--mono);
-        color: #e4e4e7;
-    }
-
-    .terminal code {
-        font-size: inherit;
-    }
-
-    .t-dim {
-        color: var(--dim);
-    }
-
-    .t-ps {
-        color: #a78bfa;
-        user-select: none;
-    }
 
 
     .custom {

@@ -1,0 +1,296 @@
+---
+// Where Polar sends a buyer after paying: what happens next, and how to install.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Terminal from '../../components/Terminal.astro';
+import { CONTACT, href } from '../../lib/paths';
+import { store, type Item } from '../../lib/store';
+
+export const getStaticPaths = (async () => {
+    const { items } = await store();
+    return items
+        .filter((item) => item.checkoutUrl)
+        .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    item: Item;
+}
+
+const { item } = Astro.props;
+const { organization } = await store();
+const donation = item.section === 'donate';
+const folder = `${item.name}-*`;
+---
+
+<Base title={donation ? 'Thank you' : `Thanks for buying ${item.title}`} noindex promo={false}>
+    <section class="section thanks" style={`--accent: ${item.accent}`}>
+        <div class="container thanks__inner">
+            <header class="thanks__head">
+                <span class="thanks__icon"><Icon name={donation ? 'heart' : 'check'} size={34} /></span>
+                <span class="eyebrow">Payment complete</span>
+                <h1>{donation ? 'Thank you for your donation!' : `Thanks for buying ${item.title}!`}</h1>
+                <p class="section__text">
+                    {
+                        donation
+                            ? 'It goes straight into keeping UNIT3D and these tools going. Polar has emailed you a receipt.'
+                            : 'Polar has emailed you a receipt, your license key and your download. They are also in your Polar customer portal, any time you need them again.'
+                    }
+                </p>
+                {
+                    !donation && (
+                        <div class="thanks__actions">
+                            <a class="btn btn--accent btn--large" href={organization.portal}>
+                                <Icon name="key" /> Open my purchases
+                            </a>
+                            <span class="thanks__hint">Sign in with the email you paid with.</span>
+                        </div>
+                    )
+                }
+            </header>
+
+            {
+                !donation && (
+                    <ol class="steps">
+                        <li class="step">
+                            <span class="step__num">1</span>
+                            <div class="step__body">
+                                <h2>Download the file for your server</h2>
+                                <p>
+                                    Pick <code>x86_64</code> for most servers, or <code>aarch64</code> for ARM ones.
+                                    Not sure? Run <code>uname -m</code> on the server.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">2</span>
+                            <div class="step__body">
+                                <h2>Copy it to your server</h2>
+                                <p>From the computer you downloaded it on, or download it on the server directly.</p>
+                                <Terminal
+                                    label="Copy the download to your server"
+                                    lines={[`scp ${item.name}-*.tar.gz you@your-server:`]}
+                                />
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">3</span>
+                            <div class="step__body">
+                                <h2>Run the installer</h2>
+                                <p>
+                                    Paste your license key when it asks. <code>INSTALLATION_GUIDE.html</code>, in the
+                                    same folder, walks through every step and option.
+                                </p>
+                                <Terminal
+                                    label={`Install ${item.title}`}
+                                    lines={[
+                                        '# on your server',
+                                        `tar -xzf ${item.name}-*.tar.gz`,
+                                        `cd ${folder}/`,
+                                        `sudo ./${item.command}`,
+                                    ]}
+                                />
+                            </div>
+                        </li>
+                        {item.forumPost && (
+                            <li class="step">
+                                <span class="step__num">4</span>
+                                <div class="step__body">
+                                    <h2>Tell your members</h2>
+                                    <p>
+                                        <code>about.txt</code> is a ready-made forum post announcing {item.title}. Paste
+                                        it into a new topic on your site; it is written in BBCode, so it keeps its
+                                        formatting.
+                                    </p>
+                                </div>
+                            </li>
+                        )}
+                    </ol>
+                )
+            }
+
+            <div class="help">
+                <Icon name="chat" size={22} />
+                <p>
+                    {donation ? 'Questions?' : 'Stuck on anything?'} Email{' '}
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or add{' '}
+                    <span class="mono">{CONTACT.discord}</span> on Discord.
+                </p>
+            </div>
+
+            <a class="back" href={href()}><Icon name="arrowLeft" size={16} /> Back to the store</a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .thanks {
+        position: relative;
+    }
+
+    .thanks::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 600px;
+        background: radial-gradient(600px 320px at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .thanks__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 820px;
+    }
+
+    .thanks__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .thanks__icon {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        margin-bottom: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 20px 60px -15px var(--accent);
+    }
+
+    .thanks__head h1 {
+        font-size: clamp(34px, 5vw, 50px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+
+    .thanks__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+        margin-top: 10px;
+    }
+
+    .thanks__hint {
+        color: var(--dim);
+        font-size: 14px;
+    }
+
+    .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 20px;
+        padding: 24px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+
+    .step__num {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+        background: rgb(255 255 255 / 0.06);
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+        color: var(--text);
+        font: 700 15px/1 var(--mono);
+    }
+
+    .step__body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .step__body h2 {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 36px;
+    }
+
+    .step__body > p {
+        color: var(--muted);
+    }
+
+    .step__body :global(.terminal) {
+        margin-top: 6px;
+        box-shadow: none;
+    }
+
+    .thanks code {
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.06);
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    .thanks :global(.terminal code) {
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .help {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 24px;
+        border-radius: var(--radius-sm);
+        border: 1px dashed var(--border-strong);
+        color: var(--muted);
+    }
+
+    .help :global(svg) {
+        flex: none;
+        color: var(--accent);
+    }
+
+    .help a {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .back:hover {
+        color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+        .step {
+            grid-template-columns: 1fr;
+            padding: 20px;
+        }
+    }
+</style>

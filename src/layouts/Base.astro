@@ -12,14 +12,20 @@ interface Props {
     description?: string;
     /** An absolute URL for link previews. */
     image?: string | null;
+    /** Keep the page out of search results. */
+    noindex?: boolean;
+    /** Show the discount banner (not after someone has just paid). */
+    promo?: boolean;
 }
 
-const { items, promotion } = await store();
+const { items, promotion, organization } = await store();
 const fallbackImage = items.find((item) => item.cover && !item.comingSoon)?.cover ?? null;
 const {
     title,
     description = 'Installers and add-ons for UNIT3D, the private tracker software, from the people who make it.',
     image = fallbackImage,
+    noindex = false,
+    promo: showPromo = true,
 } = Astro.props;
 const fullTitle = title ? `${title} · HDInnovations` : 'HDInnovations · Installers and add-ons for UNIT3D';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -33,6 +39,7 @@ const year = new Date().getFullYear();
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{fullTitle}</title>
         <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
         <link rel="canonical" href={canonical} />
         <link rel="icon" href={href('favicon.ico')} />
         <meta name="theme-color" content="#07080c" />
@@ -46,7 +53,7 @@ const year = new Date().getFullYear();
     </head>
     <body>
         {
-            promotion && (
+            showPromo && promotion && (
                 <div class="promo" data-ends={promotion.endsAt}>
                     <div class="container promo__inner">
                         <Icon name="tag" size={16} />
@@ -78,6 +85,9 @@ const year = new Date().getFullYear();
                     <a href={href('donate/')}>Donate</a>
                 </nav>
                 <div class="header__actions">
+                    <a class="account" href={organization.portal} title="Your license keys and downloads">
+                        <Icon name="key" size={16} /> <span>My purchases</span>
+                    </a>
                     <a class="icon-link" href={CONTACT.github} aria-label="HDInnovations on GitHub">
                         <Icon name="github" />
                     </a>
@@ -91,6 +101,9 @@ const year = new Date().getFullYear();
                             <a href={href('#how')}>How it works</a>
                             <a href={href('#faq')}>FAQ</a>
                             <a href={href('donate/')}>Donate</a>
+                            <a class="menu__account" href={organization.portal}>
+                                <Icon name="key" size={16} /> My purchases
+                            </a>
                         </nav>
                     </details>
                 </div>
@@ -115,6 +128,7 @@ const year = new Date().getFullYear();
                     <a href={href('#faq')}>FAQ</a>
                     <a href={href('#terms')}>Terms</a>
                     <a href={href('donate/')}>Donate</a>
+                    <a href={organization.portal}>My purchases</a>
                     <a href={`mailto:${CONTACT.email}`}>Email</a>
                     <a href={CONTACT.github}>GitHub</a>
                 </div>
@@ -263,6 +277,37 @@ const year = new Date().getFullYear();
         margin-left: auto;
     }
 
+    .account {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        transition:
+            color 0.15s ease,
+            background 0.15s ease;
+    }
+
+    .account:hover {
+        color: var(--text);
+        background: rgb(255 255 255 / 0.06);
+    }
+
+    .menu__account {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        padding-top: 14px !important;
+        border-top: 1px solid var(--border);
+        border-radius: 0 0 8px 8px !important;
+    }
+
     .icon-link {
         display: grid;
         place-items: center;
@@ -358,7 +403,8 @@ const year = new Date().getFullYear();
 
     @media (max-width: 860px) {
         .nav,
-        .icon-link {
+        .icon-link,
+        .account {
             display: none;
         }
 

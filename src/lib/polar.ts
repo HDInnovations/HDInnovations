@@ -48,6 +48,8 @@ export interface CheckoutLink {
     url: string;
     label: string | null;
     allow_discount_codes: boolean;
+    /** Where Polar sends the buyer after paying. */
+    success_url: string | null;
     created_at: string;
     products: { id: string }[];
 }
