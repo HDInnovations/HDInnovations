@@ -2,7 +2,7 @@
 // discount code applied, and the checkout link for each product.
 
 import { marked } from 'marked';
-import { CATALOG, titleFromName, type Section } from './catalog';
+import { entryOf, titleFromName, type Section } from './catalog';
 import { absolute } from './paths';
 import { catalog, type Benefit, type CheckoutLink, type Discount, type Interval, type Product } from './polar';
 
@@ -25,6 +25,10 @@ export interface Plan {
 
 export interface Item {
     id: string;
+    /** The add-on's id, as the `unit3d` command knows it; null for what the kit doesn't manage. */
+    addon: string | null;
+    /** Its latest release on Polar, such as "1.2.0". */
+    version: string | null;
     /** The product's name in Polar, also its address on the site. */
     name: string;
     slug: string;
@@ -127,7 +131,7 @@ function checkoutLink(group: Product[], links: CheckoutLink[], problems: string[
             : `only these products (${group.map((p) => p.name).join(', ')})`;
         problems.push(
             `"${product.name}" has no checkout link of its own. Create one in Polar (Products > Checkout ` +
-                `Links) with ${holding}, or mark it comingSoon in src/lib/catalog.ts.`,
+                `Links) with ${holding}, or set coming_soon in its product.toml and run unit3d-kit polar sync.`,
         );
         return undefined;
     }
@@ -173,17 +177,18 @@ async function build(): Promise<Store> {
 
     // A product listed as another's plan is shown with that product, not on its own.
     const byName = new Map(products.map((p) => [p.name, p]));
-    const planOf = new Set(Object.values(CATALOG).flatMap((entry) => entry.plans ?? []));
-    for (const [name, entry] of Object.entries(CATALOG)) {
+    const entries = new Map(products.map((p) => [p.name, entryOf(p.name, p.metadata)]));
+    const planOf = new Set([...entries.values()].flatMap((entry) => entry.plans ?? []));
+    for (const [name, entry] of entries) {
         for (const plan of entry.plans ?? []) {
-            if (byName.has(name) && !byName.has(plan)) {
-                problems.push(`"${name}" lists the plan "${plan}" in src/lib/catalog.ts, but Polar has no such product.`);
+            if (!byName.has(plan)) {
+                problems.push(`"${name}" lists the plan "${plan}" in its product.toml, but Polar has no such product.`);
             }
         }
     }
 
     const items = products.filter((p) => !planOf.has(p.name)).map((product): Item => {
-        const entry = CATALOG[product.name] ?? {};
+        const entry = entries.get(product.name)!;
         const comingSoon = entry.comingSoon ?? false;
         const group = [product, ...(entry.plans ?? []).flatMap((name) => byName.get(name) ?? [])].sort(
             (a, b) =>
@@ -220,6 +225,8 @@ async function build(): Promise<Store> {
 
         return {
             id: product.id,
+            addon: entry.id ?? null,
+            version: entry.version ?? null,
             name: product.name,
             slug: slugOf(product.name),
             title: entry.title ?? titleFromName(product.name),

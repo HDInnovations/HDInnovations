@@ -40,6 +40,8 @@ export interface Product {
     prices: Price[];
     benefits: Benefit[];
     medias: Media[];
+    /** What the site needs to know about it, from its product.toml (unit3d-kit polar sync). */
+    metadata: Record<string, string | number | boolean>;
 }
 
 export interface Organization {
@@ -120,16 +122,21 @@ async function load(): Promise<Catalog> {
                 '(see .env.example), or in the repository secret of the same name for GitHub Actions.',
         );
     }
-    const [storefront, links, discounts] = await Promise.all([
-        get<{ organization: Organization; products: Product[] }>(
+    const [storefront, metadata, links, discounts] = await Promise.all([
+        get<{ organization: Organization; products: Omit<Product, 'metadata'>[] }>(
             `${API}/customer-portal/organizations/${ORGANIZATION}`,
         ),
+        // The storefront leaves out each product's metadata.
+        all<Pick<Product, 'id' | 'metadata'>>('/products/', token),
         all<CheckoutLink>('/checkout-links/', token),
         all<Discount>('/discounts/', token),
     ]);
+    const metadataOf = new Map(metadata.map((p) => [p.id, p.metadata]));
     return {
         organization: storefront.organization,
-        products: storefront.products.filter((p) => !p.is_archived),
+        products: storefront.products
+            .filter((p) => !p.is_archived)
+            .map((p) => ({ ...p, metadata: metadataOf.get(p.id) ?? {} })),
         links,
         discounts,
     };
