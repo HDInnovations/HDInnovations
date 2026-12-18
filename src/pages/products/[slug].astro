@@ -61,6 +61,12 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
                                         {item.title} is still being built. Email me or add me on Discord to hear when
                                         it is ready.
                                     </p>
+                                    {item.subscription && (
+                                        <>
+                                            <PriceTag item={item} size="lg" />
+                                            {item.trial && <p class="buy__trial">{item.trial} free trial</p>}
+                                        </>
+                                    )}
                                     <BuyButton item={item} size="large" block />
                                     <a class="btn btn--ghost btn--block" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(item.title)}`}>
                                         <Icon name="mail" /> Let me know when it's out
@@ -68,8 +74,14 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
                                 </>
                             ) : (
                                 <>
-                                    <span class="buy__label">One-time payment</span>
+                                    <span class="buy__label">{item.subscription ? 'Subscription' : 'One-time payment'}</span>
                                     <PriceTag item={item} size="lg" />
+                                    {item.subscription && (
+                                        <p class="buy__trial">
+                                            {item.trial ? `${item.trial} free trial. ` : ''}Cancel any time in your Polar
+                                            customer portal.
+                                        </p>
+                                    )}
                                     {item.offer && (
                                         <p class="buy__offer" data-ends={item.offer.endsAt}>
                                             <Icon name="tag" size={15} /> Code <code>{item.offer.code}</code> is applied at
@@ -254,6 +266,11 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
 
     .buy__soon {
         color: var(--muted);
+    }
+
+    .buy__trial {
+        color: var(--muted);
+        font-size: 14px;
     }
 
     .buy__offer {

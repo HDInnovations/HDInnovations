@@ -22,8 +22,12 @@ product's name in Polar: its title on the site, section (products or donate), or
 and whether it is **coming soon** (shown, but not for sale). A product that isn't listed still
 appears, under Products, titled from its name.
 
+A subscription sold monthly and yearly is two products in Polar. List the second under the first's
+`plans` (as `unit3d-desktop` lists `unit3d-desktop-yearly`): the site shows them as one product
+with both prices ("$5 / month or $50 / year") and its trial, and their checkout link holds both.
+
 Every product that is for sale needs a checkout link of its own in Polar (**Products → Checkout
-Links**, with only that product), whose **Success URL** is the product's thank-you page:
+Links**, with only that product and its plans), whose **Success URL** is the product's thank-you page:
 `https://hdinnovations.github.io/HDInnovations/thanks/<product name>/`. That page has the next steps
 and the install commands. The build stops and lists every link to fix, with the exact URL to set,
 rather than showing a product nobody can buy or a buyer nowhere to go after paying.

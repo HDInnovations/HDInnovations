@@ -16,6 +16,11 @@ export interface Entry {
     comingSoon?: boolean;
     /** The download includes about.txt, a forum post announcing it to the site's members. */
     forumPost?: boolean;
+    /**
+     * Other Polar products sold as plans of this one, such as its yearly subscription. They share
+     * its card and page, and one checkout link holds all of them.
+     */
+    plans?: string[];
 }
 
 export const CATALOG: Record<string, Entry> = {
@@ -26,9 +31,16 @@ export const CATALOG: Record<string, Entry> = {
     'unit3d-rss-installer': { title: 'UNIT3D RSS', order: 5, accent: '#f97316', forumPost: true },
     'unit3d-api-installer': { title: 'UNIT3D API', order: 6, accent: '#10b981', forumPost: true },
     'unit3d-backup-installer': { title: 'UNIT3D Backup', order: 7, accent: '#ef4444', forumPost: true },
-    'unit3d-tuner-installer': { title: 'UNIT3D Tuner', order: 8, accent: '#ec4899', comingSoon: true },
-    'unit3d-updater-installer': { title: 'UNIT3D Updater', order: 9, accent: '#a855f7', comingSoon: true },
-    'unit3d-migrator-installer': { title: 'UNIT3D Migrator', order: 10, accent: '#84cc16', comingSoon: true },
+    'unit3d-desktop': {
+        title: 'UNIT3D Desktop',
+        order: 8,
+        accent: '#6366f1',
+        comingSoon: true,
+        plans: ['unit3d-desktop-yearly'],
+    },
+    'unit3d-tuner-installer': { title: 'UNIT3D Tuner', order: 9, accent: '#ec4899', comingSoon: true },
+    'unit3d-updater-installer': { title: 'UNIT3D Updater', order: 10, accent: '#a855f7', comingSoon: true },
+    'unit3d-migrator-installer': { title: 'UNIT3D Migrator', order: 11, accent: '#84cc16', comingSoon: true },
 
     Donation: { title: 'Donation', section: 'donate', accent: '#ec4899' },
 };

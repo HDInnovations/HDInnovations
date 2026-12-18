@@ -1,7 +1,8 @@
 ---
 // The price, with the offer's price and the old one struck through while a code is on.
-// Once the code ends, the page swaps back to the normal price on its own.
-import { money, type Item } from '../lib/store';
+// Once the code ends, the page swaps back to the normal price on its own. A subscription
+// shows each billing period's price: "$5 / month or $50 / year".
+import { money, type Item, type Plan } from '../lib/store';
 
 interface Props {
     item: Item;
@@ -11,11 +12,41 @@ interface Props {
 }
 
 const { item, size = 'md', badge = true } = Astro.props;
-const { price, salePrice, offer } = item;
+const { price, salePrice, offer, plans, subscription } = item;
+const onSale = (plan: Plan) => offer !== null && plan.salePrice !== null && plan.salePrice !== plan.price;
 ---
 
 {
-    price === null ? (
+    subscription ? (
+        <>
+            <span class:list={['price', 'price--plans', `price--${size}`]} data-ends={offer?.endsAt}>
+                {plans.map((plan, i) => (
+                    <>
+                        {i > 0 && <span class="price__or">or</span>}
+                        <span class="price__plan">
+                            {plan.price === null ? 'Pay what you want' : money(onSale(plan) ? plan.salePrice! : plan.price)}
+                            {plan.interval && <span class="price__per">/ {plan.interval}</span>}
+                            {onSale(plan) && <span class="price__was">{money(plan.price!)}</span>}
+                        </span>
+                    </>
+                ))}
+                {badge && offer && <span class="badge badge--sale">{offer.label}</span>}
+            </span>
+            {offer?.endsAt && (
+                <span class:list={['price', 'price--plans', `price--${size}`]} data-after={offer.endsAt} hidden>
+                    {plans.map((plan, i) => (
+                        <>
+                            {i > 0 && <span class="price__or">or</span>}
+                            <span class="price__plan">
+                                {plan.price === null ? 'Pay what you want' : money(plan.price)}
+                                {plan.interval && <span class="price__per">/ {plan.interval}</span>}
+                            </span>
+                        </>
+                    ))}
+                </span>
+            )}
+        </>
+    ) : price === null ? (
         <span class:list={['price', `price--${size}`]}>Pay what you want</span>
     ) : offer && salePrice !== null ? (
         <>
@@ -50,6 +81,39 @@ const { price, salePrice, offer } = item;
 
     .price .badge {
         align-self: center;
+        letter-spacing: 0;
+    }
+
+    .price--plans {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    /* Two billing periods don't fit side by side at the large size. */
+    .price--plans.price--lg {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        font-size: 36px;
+    }
+
+    .price__plan {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .price__per {
+        color: var(--muted);
+        font-size: 0.55em;
+        font-weight: 600;
+        letter-spacing: 0;
+    }
+
+    .price__or {
+        color: var(--dim);
+        font-size: 0.5em;
+        font-weight: 600;
         letter-spacing: 0;
     }
 </style>

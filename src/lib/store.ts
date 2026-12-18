@@ -4,13 +4,23 @@
 import { marked } from 'marked';
 import { CATALOG, titleFromName, type Section } from './catalog';
 import { absolute } from './paths';
-import { catalog, type Benefit, type CheckoutLink, type Discount, type Product } from './polar';
+import { catalog, type Benefit, type CheckoutLink, type Discount, type Interval, type Product } from './polar';
 
 export interface Offer {
     code: string;
     /** "10% off" or "$20 off". */
     label: string;
     endsAt: string | null;
+}
+
+/** One way to pay: a one-time price, or a subscription's price for each billing period. */
+export interface Plan {
+    /** "month" or "year" for a subscription; null for a one-time payment. */
+    interval: Interval | null;
+    /** In cents; null for "pay what you want". */
+    price: number | null;
+    /** The price with the item's `offer` applied. */
+    salePrice: number | null;
 }
 
 export interface Item {
@@ -31,10 +41,16 @@ export interface Item {
     /** The rest of the description, as HTML. */
     body: string;
     cover: string | null;
-    /** In cents; null for "pay what you want". */
+    /** In cents; null for "pay what you want". The first plan's, for a subscription. */
     price: number | null;
     /** The price with `offer` applied. */
     salePrice: number | null;
+    /** Every plan, cheapest billing period first: one for a one-time product. */
+    plans: Plan[];
+    /** True when the plans are subscriptions. */
+    subscription: boolean;
+    /** A subscription's free trial, such as "1-week". */
+    trial: string | null;
     offer: Offer | null;
     benefits: Benefit['type'][];
     /** Polar's checkout, with the offer's code applied. Null while coming soon. */
@@ -96,17 +112,22 @@ export function thanksPath(slug: string): string {
 }
 
 /**
- * The product's own checkout link. Anything wrong with it goes into `problems`, so one build
- * lists everything to fix in Polar at once.
+ * The checkout link of the product and its plans, holding exactly those products. Anything wrong
+ * with it goes into `problems`, so one build lists everything to fix in Polar at once.
  */
-function checkoutLink(product: Product, links: CheckoutLink[], problems: string[]): CheckoutLink | undefined {
+function checkoutLink(group: Product[], links: CheckoutLink[], problems: string[]): CheckoutLink | undefined {
+    const product = group[0]!;
+    const ids = new Set(group.map((p) => p.id));
     const link = links
-        .filter((l) => l.products.length === 1 && l.products[0]!.id === product.id)
+        .filter((l) => l.products.length === ids.size && l.products.every((p) => ids.has(p.id)))
         .sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
     if (!link) {
+        const holding = group.length === 1
+            ? 'only this product'
+            : `only these products (${group.map((p) => p.name).join(', ')})`;
         problems.push(
             `"${product.name}" has no checkout link of its own. Create one in Polar (Products > Checkout ` +
-                'Links) with only this product, or mark it comingSoon in src/lib/catalog.ts.',
+                `Links) with ${holding}, or mark it comingSoon in src/lib/catalog.ts.`,
         );
         return undefined;
     }
@@ -119,6 +140,18 @@ function checkoutLink(product: Product, links: CheckoutLink[], problems: string[
         );
     }
     return link;
+}
+
+const PERIOD_ORDER: Record<Interval, number> = { day: 0, week: 1, month: 2, year: 3 };
+
+function fixedPrice(product: Product): number | null {
+    return product.prices.find((p) => !p.is_archived && p.amount_type === 'fixed')?.price_amount ?? null;
+}
+
+/** "1-week" or "14-day", for "1-week free trial". */
+function trialOf(product: Product): string | null {
+    if (!product.recurring_interval || !product.trial_interval) return null;
+    return `${product.trial_interval_count ?? 1}-${product.trial_interval}`;
 }
 
 function slugOf(name: string): string {
@@ -138,33 +171,52 @@ async function build(): Promise<Store> {
     const active = discounts.filter((d) => isActive(d, now));
     const problems: string[] = [];
 
-    const items = products.map((product): Item => {
+    // A product listed as another's plan is shown with that product, not on its own.
+    const byName = new Map(products.map((p) => [p.name, p]));
+    const planOf = new Set(Object.values(CATALOG).flatMap((entry) => entry.plans ?? []));
+    for (const [name, entry] of Object.entries(CATALOG)) {
+        for (const plan of entry.plans ?? []) {
+            if (byName.has(name) && !byName.has(plan)) {
+                problems.push(`"${name}" lists the plan "${plan}" in src/lib/catalog.ts, but Polar has no such product.`);
+            }
+        }
+    }
+
+    const items = products.filter((p) => !planOf.has(p.name)).map((product): Item => {
         const entry = CATALOG[product.name] ?? {};
         const comingSoon = entry.comingSoon ?? false;
-        const fixed = product.prices.find((p) => !p.is_archived && p.amount_type === 'fixed');
-        const price = fixed?.price_amount ?? null;
+        const group = [product, ...(entry.plans ?? []).flatMap((name) => byName.get(name) ?? [])].sort(
+            (a, b) =>
+                (a.recurring_interval ? PERIOD_ORDER[a.recurring_interval] : -1) -
+                (b.recurring_interval ? PERIOD_ORDER[b.recurring_interval] : -1),
+        );
+        const price = fixedPrice(group[0]!);
         const { tagline, rest } = split(product.description ?? '');
 
-        let offer: Offer | null = null;
-        let salePrice = price;
+        let best: Discount | undefined;
         let checkoutUrl: string | null = null;
         let plainCheckoutUrl: string | null = null;
-        const link = comingSoon ? undefined : checkoutLink(product, links, problems);
+        const link = comingSoon ? undefined : checkoutLink(group, links, problems);
         if (link) {
-            const best = price === null || !link.allow_discount_codes
+            best = price === null || !link.allow_discount_codes
                 ? undefined
                 : active
-                    .filter((d) => appliesTo(d, product))
+                    .filter((d) => appliesTo(d, group[0]!))
                     .sort((a, b) => discounted(price, a) - discounted(price, b))[0];
             const url = new URL(link.url);
             plainCheckoutUrl = url.toString();
-            if (best && price !== null) {
-                offer = { code: best.code!, label: offerLabel(best), endsAt: best.ends_at };
-                salePrice = discounted(price, best);
-                url.searchParams.set('discount_code', best.code!);
-            }
+            if (best) url.searchParams.set('discount_code', best.code!);
             checkoutUrl = url.toString();
         }
+        const offer: Offer | null = best ? { code: best.code!, label: offerLabel(best), endsAt: best.ends_at } : null;
+        const plans = group.map((p): Plan => {
+            const amount = fixedPrice(p);
+            return {
+                interval: p.recurring_interval,
+                price: amount,
+                salePrice: amount !== null && best && appliesTo(best, p) ? discounted(amount, best) : amount,
+            };
+        });
 
         return {
             id: product.id,
@@ -181,9 +233,12 @@ async function build(): Promise<Store> {
             body: rest ? (marked.parse(rest, { async: false }) as string) : '',
             cover: product.medias[0]?.public_url ?? null,
             price,
-            salePrice,
+            salePrice: plans[0]!.salePrice,
+            plans,
+            subscription: group[0]!.recurring_interval !== null,
+            trial: trialOf(group[0]!),
             offer,
-            benefits: product.benefits.map((b) => b.type),
+            benefits: [...new Set(group.flatMap((p) => p.benefits.map((b) => b.type)))],
             checkoutUrl,
             plainCheckoutUrl,
         };

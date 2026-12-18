@@ -12,6 +12,8 @@ export interface Media {
     mime_type: string;
 }
 
+export type Interval = 'day' | 'week' | 'month' | 'year';
+
 export interface Price {
     amount_type: 'fixed' | 'custom' | 'free' | 'seat_based' | 'metered_unit';
     price_amount?: number;
@@ -30,6 +32,11 @@ export interface Product {
     description: string | null;
     is_archived: boolean;
     visibility: string;
+    /** A subscription's billing period; null for a one-time purchase. */
+    recurring_interval: Interval | null;
+    /** A subscription's free trial, such as 1 week. */
+    trial_interval: Interval | null;
+    trial_interval_count: number | null;
     prices: Price[];
     benefits: Benefit[];
     medias: Media[];
