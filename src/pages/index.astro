@@ -15,7 +15,7 @@ const showcase = available.filter((item) => item.cover).slice(0, 3);
 const faq = [
     {
         q: 'What do I get when I buy?',
-        a: 'Polar emails you a license key and a download for your server, x86_64 or ARM64. Both stay in your Polar customer portal, so you can come back for them any time.',
+        a: 'Polar emails you a license key and your download: for the installers and add-ons, a program for your Linux server, x86_64 or ARM64. Both stay in your Polar customer portal, so you can come back for them any time.',
     },
     {
         q: 'What do I need to run an installer?',
@@ -31,7 +31,7 @@ const faq = [
     },
     {
         q: 'Can you migrate my tracker from another platform?',
-        a: 'UNIT3D Migrator is coming soon: it moves a tracker from Gazelle, U-232 or XBTIT to UNIT3D, files, database and all. Until then, get in touch for a quote.',
+        a: 'UNIT3D Migrator is coming soon. It moves a tracker to UNIT3D, starting with NexusPHP, then the TBDev family, XBTIT and Gazelle: members, torrents with their .torrent files, forums, messages and more. Until then, get in touch for a quote.',
     },
     {
         q: 'I have a question before I buy. How do I reach you?',
@@ -39,7 +39,7 @@ const faq = [
     },
     {
         q: 'How do I pay?',
-        a: 'All payments go through Polar, which takes care of the payment, your receipt and any sales tax. Every purchase is a one-time payment, never a subscription. You can also donate in crypto on the donate page.',
+        a: 'All payments go through Polar, which takes care of the payment, your receipt and any sales tax. The installers and add-ons are a one-time payment; UNIT3D Desktop is a monthly or yearly subscription. You can also donate in crypto on the donate page.',
     },
 ];
 ---
@@ -56,10 +56,6 @@ const faq = [
                     Tested installers and add-ons for UNIT3D, from the people who build it. Check out with Polar,
                     get your key and download by email, run it on your server, done.
                 </p>
-                <div class="hero__actions">
-                    <a class="btn btn--primary btn--large" href="#products">Browse products <Icon name="arrowRight" /></a>
-                    <a class="btn btn--ghost btn--large" href="#contact">Ask a question</a>
-                </div>
                 <ul class="hero__facts">
                     <li><Icon name="sparkles" size={16} /> {available.length} products ready</li>
                     <li><Icon name="terminal" size={16} /> x86_64 &amp; ARM64 Linux</li>
@@ -137,7 +133,7 @@ const faq = [
                     <span class="eyebrow">Custom work</span>
                     <h2 class="section__title">Need something built for you?</h2>
                     <p class="section__text">
-                        Custom features, fixes and themes for UNIT3D, or a migration from Gazelle, U-232 or XBTIT.
+                        Custom features, fixes and themes for UNIT3D, or a migration from another tracker platform.
                         Tell me what you need and I will send you a quote.
                     </p>
                 </div>
@@ -220,12 +216,6 @@ const faq = [
         max-width: 560px;
         color: var(--muted);
         font-size: 19px;
-    }
-
-    .hero__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
     }
 
     .hero__facts {

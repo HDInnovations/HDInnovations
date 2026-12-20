@@ -40,6 +40,8 @@ export interface Item {
     forumPost: boolean;
     /** The program in the download: "unit3d-rss-installer" ships "unit3d-rss-install". */
     command: string;
+    /** An app for members' computers (macOS, Windows and Linux), not a server installer. */
+    app: boolean;
     /** The description's first line, bold in Polar. */
     tagline: string;
     /** The rest of the description, as HTML. */
@@ -236,6 +238,7 @@ async function build(): Promise<Store> {
             comingSoon,
             forumPost: entry.forumPost ?? false,
             command: product.name.replace(/-installer$/, '-install'),
+            app: entry.app ?? false,
             tagline,
             body: rest ? (marked.parse(rest, { async: false }) as string) : '',
             cover: product.medias[0]?.public_url ?? null,
