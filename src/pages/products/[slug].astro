@@ -26,7 +26,10 @@ const others = bySection(items, 'products')
 
 const INCLUDED: Record<string, { icon: IconName; text: string }> = {
     license_keys: { icon: 'key', text: 'License key' },
-    downloadables: { icon: 'download', text: 'Download for x86_64 and ARM64 Linux' },
+    downloadables: {
+        icon: 'download',
+        text: item.app ? 'The app for macOS, Windows and Linux' : 'Download for x86_64 and ARM64 Linux',
+    },
     discord: { icon: 'chat', text: 'Private Discord invite' },
     github_repository: { icon: 'github', text: 'GitHub repository access' },
 };

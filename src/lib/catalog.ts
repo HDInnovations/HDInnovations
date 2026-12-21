@@ -26,6 +26,8 @@ export interface Entry {
     id?: string;
     /** Its latest release on Polar: "1.2.0". */
     version?: string;
+    /** An app for members' computers, not an installer for the site's server. */
+    app?: boolean;
 }
 
 /** Products the kit doesn't manage. */
@@ -50,6 +52,7 @@ export function entryOf(name: string, metadata: Metadata): Entry {
         forumPost: metadata.forum_post === true,
         plans: text('plans')?.split(','),
         version: text('version'),
+        app: metadata.kind === 'app',
     };
 }
 

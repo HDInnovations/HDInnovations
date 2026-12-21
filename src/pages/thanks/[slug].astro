@@ -51,7 +51,42 @@ const folder = `${item.name}-*`;
             </header>
 
             {
-                !donation && (
+                !donation && item.app && (
+                    <ol class="steps">
+                        <li class="step">
+                            <span class="step__num">1</span>
+                            <div class="step__body">
+                                <h2>Download the app for your computer</h2>
+                                <p>
+                                    On a Mac, the <code>.dmg</code> for Apple Silicon (<code>aarch64</code>) or Intel
+                                    (<code>x64</code>). On Windows, the <code>setup.exe</code> or the <code>.msi</code>.
+                                    On Linux, the <code>.AppImage</code>, <code>.deb</code> or <code>.rpm</code>.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">2</span>
+                            <div class="step__body">
+                                <h2>Install it and open it</h2>
+                                <p>
+                                    The builds aren't signed yet, so allow it the first time: on a Mac, System Settings
+                                    → Privacy &amp; Security → Open Anyway; on Windows, More info → Run anyway.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step__num">3</span>
+                            <div class="step__body">
+                                <h2>Paste your license key</h2>
+                                <p>The app asks for it when it first opens, then you add your trackers.</p>
+                            </div>
+                        </li>
+                    </ol>
+                )
+            }
+
+            {
+                !donation && !item.app && (
                     <ol class="steps">
                         <li class="step">
                             <span class="step__num">1</span>
