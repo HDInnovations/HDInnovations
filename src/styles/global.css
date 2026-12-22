@@ -1,20 +1,20 @@
 :root {
     color-scheme: dark;
-    --bg: #07080c;
-    --surface: #0d0f16;
-    --surface-2: #131622;
-    --border: rgb(255 255 255 / 0.08);
-    --border-strong: rgb(255 255 255 / 0.14);
-    --text: #f4f4f5;
-    --muted: #a1a1aa;
-    --dim: #71717a;
-    --brand-1: #3b82f6;
-    --brand-2: #8b5cf6;
-    --brand: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+    --bg: #05070c;
+    --surface: #0c111b;
+    --surface-2: #111827;
+    --border: #192131;
+    --border-strong: #263048;
+    --text: #e8ecf4;
+    --muted: #9ba6bc;
+    --dim: #65718a;
+    --brand-1: #4d94ff;
+    --brand-2: #2f7bff;
+    --brand-light: #a9cbff;
     --good: #22c55e;
-    --radius: 18px;
+    --radius: 16px;
     --radius-sm: 12px;
-    --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+    --shadow: 0 24px 60px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.4);
     --font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     --width: 1180px;
@@ -41,17 +41,20 @@ body {
     overflow-x: hidden;
 }
 
-/* The brand glow behind the top of every page. */
+/* One blue light-leak behind the top of every page. */
 body::before {
     content: '';
     position: absolute;
     inset: 0 0 auto;
-    height: 900px;
-    background:
-        radial-gradient(800px 420px at 20% -10%, rgb(59 130 246 / 0.18), transparent 70%),
-        radial-gradient(700px 420px at 85% 0%, rgb(139 92 246 / 0.16), transparent 70%);
+    height: 700px;
+    background: radial-gradient(1400px 640px at 50% -260px, rgb(47 123 255 / 0.22), transparent 70%);
     pointer-events: none;
     z-index: -1;
+}
+
+::selection {
+    background: rgb(77 148 255 / 0.32);
+    color: #fff;
 }
 
 [hidden] {
@@ -111,24 +114,25 @@ kbd {
 }
 
 .eyebrow {
-    font: 600 13px/1 var(--mono);
-    letter-spacing: 0.12em;
+    font: 600 12.5px/1 var(--font);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--brand-1);
 }
 
 .section__title {
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
 }
 
 .section__text {
     color: var(--muted);
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .gradient-text {
-    background: var(--brand);
+    background: linear-gradient(180deg, var(--brand-light), var(--brand-1));
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
@@ -146,15 +150,10 @@ kbd {
     font: 600 15px/1 var(--font);
     cursor: pointer;
     transition:
-        transform 0.15s ease,
         background 0.15s ease,
         border-color 0.15s ease,
-        box-shadow 0.15s ease;
+        filter 0.15s ease;
     white-space: nowrap;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
 }
 
 .btn svg {
@@ -162,14 +161,15 @@ kbd {
     height: 18px;
 }
 
-.btn--primary {
-    background: var(--brand);
+.btn--primary,
+.btn--accent {
+    background: var(--brand-2);
     color: #fff;
-    box-shadow: 0 10px 30px -10px rgb(99 102 241 / 0.7);
 }
 
-.btn--primary:hover {
-    box-shadow: 0 14px 40px -10px rgb(99 102 241 / 0.9);
+.btn--primary:hover,
+.btn--accent:hover {
+    filter: brightness(1.1);
 }
 
 .btn--ghost {
@@ -180,12 +180,6 @@ kbd {
 
 .btn--ghost:hover {
     background: rgb(255 255 255 / 0.08);
-}
-
-.btn--accent {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 10px 30px -12px var(--accent);
 }
 
 .btn--small {
@@ -246,6 +240,19 @@ kbd {
     letter-spacing: -0.02em;
 }
 
+/* The latest release, beside a product's name */
+.release {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid rgb(77 148 255 / 0.3);
+    background: rgb(77 148 255 / 0.1);
+    color: var(--brand-light);
+    font: 600 11.5px/1.5 var(--mono);
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
 .price__was {
     color: var(--dim);
     font-weight: 500;
@@ -254,9 +261,9 @@ kbd {
 
 /* Text rendered from Polar's markdown */
 .prose {
-    color: #d4d4d8;
-    font-size: 17px;
-    line-height: 1.75;
+    color: #c3cad8;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .prose > * + * {
@@ -268,7 +275,7 @@ kbd {
 }
 
 .prose a {
-    color: #93c5fd;
+    color: var(--brand-light);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -295,7 +302,7 @@ kbd {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--accent, var(--brand-1)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    background: var(--brand-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
         center / 10px no-repeat;
     transform: translateY(-25%);
 }

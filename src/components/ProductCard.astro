@@ -20,7 +20,7 @@ const { item } = Astro.props;
     </div>
     <div class="card__body">
         <div class="card__head">
-            <h3>{item.title}</h3>
+            <h3>{item.title}{item.version && !item.comingSoon && <span class="release">v{item.version}</span>}</h3>
             <span class="card__name mono">{item.name}</span>
         </div>
         <p class="card__tagline">{item.tagline}</p>
@@ -42,16 +42,11 @@ const { item } = Astro.props;
         background: var(--surface);
         border: 1px solid var(--border);
         overflow: hidden;
-        transition:
-            transform 0.2s ease,
-            border-color 0.2s ease,
-            box-shadow 0.2s ease;
+        transition: border-color 0.2s ease;
     }
 
     .card:hover {
-        transform: translateY(-4px);
-        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-        box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+        border-color: var(--border-strong);
     }
 
     .card__media {
@@ -88,6 +83,11 @@ const { item } = Astro.props;
     .card__head h3 {
         font-size: 21px;
         font-weight: 700;
+    }
+
+    .card__head .release {
+        margin-left: 8px;
+        vertical-align: 3px;
     }
 
     .card__name {

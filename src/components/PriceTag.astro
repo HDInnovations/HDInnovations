@@ -72,11 +72,11 @@ const onSale = (plan: Plan) => offer !== null && plan.salePrice !== null && plan
     }
 
     .price--lg {
-        font-size: 44px;
+        font-size: 28px;
     }
 
     .price--lg .price__was {
-        font-size: 22px;
+        font-size: 15px;
     }
 
     .price .badge {
@@ -89,12 +89,9 @@ const onSale = (plan: Plan) => offer !== null && plan.salePrice !== null && plan
         row-gap: 4px;
     }
 
-    /* Two billing periods don't fit side by side at the large size. */
     .price--plans.price--lg {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        font-size: 36px;
+        gap: 8px;
+        font-size: 24px;
     }
 
     .price__plan {

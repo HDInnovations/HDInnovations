@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
         {noindex && <meta name="robots" content="noindex" />}
         <link rel="canonical" href={canonical} />
         <link rel="icon" href={href('favicon.ico')} />
-        <meta name="theme-color" content="#07080c" />
+        <meta name="theme-color" content="#05070c" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="HDInnovations" />
         <meta property="og:title" content={fullTitle} />
@@ -52,26 +52,6 @@ const year = new Date().getFullYear();
         <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     </head>
     <body>
-        {
-            showPromo && promotion && (
-                <div class="promo" data-ends={promotion.endsAt}>
-                    <div class="container promo__inner">
-                        <Icon name="tag" size={16} />
-                        <span>
-                            <strong>{promotion.label}</strong> {promotion.scope} with code <code class="promo__code">{promotion.code}</code>
-                            <span class="promo__note">(already applied at checkout)</span>
-                        </span>
-                        {promotion.endsAt && (
-                            <span class="promo__timer">
-                                <Icon name="clock" size={15} />
-                                <span data-countdown={promotion.endsAt}>ending soon</span>
-                            </span>
-                        )}
-                    </div>
-                </div>
-            )
-        }
-
         <header class="header">
             <div class="container header__inner">
                 <a class="brand" href={href()}>
@@ -106,6 +86,26 @@ const year = new Date().getFullYear();
                 </div>
             </div>
         </header>
+
+        {
+            showPromo && promotion && (
+                <div class="promo" data-ends={promotion.endsAt}>
+                    <div class="promo__inner">
+                        <Icon name="tag" size={16} />
+                        <span>
+                            <strong>{promotion.label}</strong> {promotion.scope} with code <code class="promo__code">{promotion.code}</code>
+                            <span class="promo__note">(already applied at checkout)</span>
+                        </span>
+                        {promotion.endsAt && (
+                            <span class="promo__timer">
+                                <Icon name="clock" size={15} />
+                                <span data-countdown={promotion.endsAt}>ending soon</span>
+                            </span>
+                        )}
+                    </div>
+                </div>
+            )
+        }
 
         <main>
             <slot />
@@ -191,11 +191,13 @@ const year = new Date().getFullYear();
 </html>
 
 <style>
+    /* The offer: a pill under the header */
     .promo {
-        position: relative;
-        background: linear-gradient(90deg, rgb(59 130 246 / 0.22), rgb(139 92 246 / 0.22));
-        border-bottom: 1px solid rgb(139 92 246 / 0.3);
-        font-size: 14px;
+        display: flex;
+        justify-content: center;
+        margin-top: 22px;
+        padding: 0 24px;
+        font-size: 13.5px;
     }
 
     .promo__inner {
@@ -203,21 +205,33 @@ const year = new Date().getFullYear();
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 6px 14px;
-        min-height: 42px;
-        padding-block: 8px;
+        gap: 6px 10px;
+        padding: 5px 5px 5px 14px;
+        border-radius: 999px;
+        border: 1px solid rgb(77 148 255 / 0.32);
+        background: rgb(47 123 255 / 0.1);
         text-align: center;
     }
 
+    .promo__inner > svg {
+        color: #86b7ff;
+    }
+
+    .promo strong {
+        color: #fff;
+    }
+
     .promo__code {
-        padding: 2px 8px;
-        border-radius: 6px;
-        background: rgb(255 255 255 / 0.1);
-        border: 1px dashed rgb(255 255 255 / 0.3);
+        padding: 2px 9px;
+        border-radius: 999px;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        background: rgb(255 255 255 / 0.06);
         font-weight: 600;
+        letter-spacing: 0.04em;
     }
 
     .promo__note {
+        margin-left: 4px;
         color: var(--muted);
     }
 
@@ -225,24 +239,37 @@ const year = new Date().getFullYear();
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font: 600 13px/1 var(--mono);
-        color: #c4b5fd;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgb(47 123 255 / 0.22);
+        color: #cfe0ff;
+        font: 600 12.5px/1 var(--mono);
     }
 
+    /* The navigation floats in a glass capsule */
     .header {
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgb(7 8 12 / 0.72);
-        backdrop-filter: saturate(160%) blur(16px);
-        border-bottom: 1px solid var(--border);
+        padding-top: 14px;
+        pointer-events: none;
     }
 
     .header__inner {
         display: flex;
         align-items: center;
         gap: 32px;
-        height: 68px;
+        height: 62px;
+        padding: 0 12px 0 20px;
+        border-radius: 22px;
+        border: 1px solid rgb(255 255 255 / 0.07);
+        background: rgb(11 15 24 / 0.62);
+        box-shadow:
+            0 14px 40px rgb(0 0 0 / 0.45),
+            inset 0 1px 0 rgb(255 255 255 / 0.04);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        pointer-events: auto;
     }
 
     .brand {
@@ -254,15 +281,42 @@ const year = new Date().getFullYear();
         letter-spacing: -0.01em;
     }
 
+    .brand img {
+        border-radius: 10px;
+    }
+
+    .header .brand span {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(180deg, #fff 20%, #8fbcff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
     .nav {
         display: flex;
-        gap: 28px;
+        gap: 4px;
         margin-right: auto;
-        font-size: 15px;
+        font-size: 14.5px;
+        font-weight: 500;
         color: var(--muted);
     }
 
-    .nav a:hover,
+    .nav a {
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition:
+            color 0.15s ease,
+            background 0.15s ease;
+    }
+
+    .nav a:hover {
+        color: var(--text);
+        background: rgb(255 255 255 / 0.07);
+    }
+
     .footer__links a:hover {
         color: var(--text);
     }
@@ -281,7 +335,8 @@ const year = new Date().getFullYear();
         height: 38px;
         padding: 0 14px;
         border-radius: 999px;
-        border: 1px solid var(--border-strong);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        background: rgb(255 255 255 / 0.04);
         color: var(--muted);
         font-size: 14px;
         font-weight: 600;
@@ -365,7 +420,6 @@ const year = new Date().getFullYear();
     .footer {
         margin-top: 64px;
         border-top: 1px solid var(--border);
-        background: rgb(255 255 255 / 0.015);
     }
 
     .footer__inner {
@@ -411,6 +465,13 @@ const year = new Date().getFullYear();
 
         .footer__inner {
             grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .promo__inner {
+            padding: 8px 12px;
+            border-radius: 18px;
         }
     }
 

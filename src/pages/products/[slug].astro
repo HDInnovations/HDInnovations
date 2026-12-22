@@ -37,40 +37,35 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
 ---
 
 <Base title={item.title} description={item.tagline} image={item.cover}>
-    <div class="product" style={`--accent: ${item.accent}`}>
+    <div class="product">
         <div class="container">
             <a class="back" href={href('#products')}><Icon name="arrowLeft" size={16} /> All products</a>
-            <div class="product__layout">
-                <div class="product__main">
-                    <Cover item={item} sizes="(max-width: 960px) 100vw, 720px" eager class="product__cover" />
-                    <header class="product__head">
+            <div class="pd">
+                <section class="pd-hero">
+                    <div class="pd-cover">
+                        <Cover item={item} sizes="(max-width: 960px) 100vw, 220px" eager />
+                    </div>
+                    <header class="pd-head">
                         <div class="product__title">
                             <h1>{item.title}</h1>
+                            {item.version && !item.comingSoon && <span class="release">v{item.version}</span>}
                             {item.comingSoon && <span class="badge badge--soon">Coming soon</span>}
                         </div>
                         <span class="product__name mono">{item.name}</span>
                         <p class="product__tagline">{item.tagline}</p>
                     </header>
-                    {item.body && <div class="prose" set:html={item.body} />}
-                </div>
-
-                <aside class="buy">
-                    <div class="buy__card">
+                    <div class="pd-buy">
                         {
                             item.comingSoon ? (
                                 <>
                                     <span class="buy__label">Coming soon</span>
-                                    <p class="buy__soon">
-                                        {item.title} is still being built. Email me or add me on Discord to hear when
-                                        it is ready.
-                                    </p>
                                     {item.subscription && (
                                         <>
                                             <PriceTag item={item} size="lg" />
                                             {item.trial && <p class="buy__trial">{item.trial} free trial</p>}
                                         </>
                                     )}
-                                    <BuyButton item={item} size="large" block />
+                                    <BuyButton item={item} block />
                                     <a class="btn btn--ghost btn--block" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(item.title)}`}>
                                         <Icon name="mail" /> Let me know when it's out
                                     </a>
@@ -91,38 +86,62 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
                                             checkout.
                                         </p>
                                     )}
-                                    <BuyButton item={item} size="large" block />
-                                    {included.length > 0 && (
-                                        <ul class="buy__list">
-                                            {included.map(({ icon, text }) => (
-                                                <li>
-                                                    <Icon name={icon} size={18} /> {text}
-                                                </li>
-                                            ))}
+                                    <BuyButton item={item} block />
+                                </>
+                            )
+                        }
+                    </div>
+                </section>
+
+                <div class="pd-body">
+                    <div class="pd-panel">
+                        <h2 class="pd-label">About</h2>
+                        {item.body && <div class="prose" set:html={item.body} />}
+                    </div>
+                    <aside class="pd-panel">
+                        <h2 class="pd-label">{item.comingSoon ? 'Stay in touch' : 'Included'}</h2>
+                        {
+                            item.comingSoon ? (
+                                <p class="buy__soon">
+                                    {item.title} is still being built. Email me or add me on Discord to hear when it is
+                                    ready.
+                                </p>
+                            ) : (
+                                <>
+                                    <ul class="buy__list">
+                                        {item.version && !item.subscription && (
                                             <li>
-                                                <Icon name="mail" size={18} /> Delivered by email right away
+                                                <Icon name="refresh" size={16} /> Updates for life, v{item.version} today
                                             </li>
-                                        </ul>
-                                    )}
+                                        )}
+                                        {included.map(({ icon, text }) => (
+                                            <li>
+                                                <Icon name={icon} size={16} /> {text}
+                                            </li>
+                                        ))}
+                                        <li>
+                                            <Icon name="mail" size={16} /> Delivered by email right away
+                                        </li>
+                                    </ul>
                                     <p class="buy__secure">
                                         <Icon name="shield" size={15} /> Secure checkout by Polar
                                     </p>
                                 </>
                             )
                         }
-                    </div>
-                    <p class="buy__help">
-                        Questions first? <a href={`mailto:${CONTACT.email}`}>Email me</a> or add{' '}
-                        <span class="mono">{CONTACT.discord}</span> on Discord.
-                    </p>
-                </aside>
+                        <p class="buy__help">
+                            Questions first? <a href={`mailto:${CONTACT.email}`}>Email me</a> or add{' '}
+                            <span class="mono">{CONTACT.discord}</span> on Discord.
+                        </p>
+                    </aside>
+                </div>
             </div>
         </div>
     </div>
 
     {
         !item.comingSoon && (
-            <div class="buybar" style={`--accent: ${item.accent}`}>
+            <div class="buybar">
                 <div class="buybar__price">
                     <span class="buybar__title">{item.title}</span>
                     <PriceTag item={item} badge={false} />
@@ -137,8 +156,7 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
             <section class="section more">
                 <div class="container">
                     <div class="section__head">
-                        <span class="eyebrow">More for your tracker</span>
-                        <h2 class="section__title">Other products</h2>
+                        <h2 class="eyebrow">Other products</h2>
                     </div>
                     <div class="more__grid">
                         {others.map((other) => (
@@ -153,132 +171,124 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
 
 <style>
     .product {
-        position: relative;
-        padding-top: 32px;
-    }
-
-    .product::before {
-        content: '';
-        position: absolute;
-        inset: 0 0 auto;
-        height: 700px;
-        background: radial-gradient(700px 360px at 30% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
-        pointer-events: none;
-        z-index: -1;
+        padding-top: 28px;
     }
 
     .back {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 28px;
+        margin-bottom: 20px;
         color: var(--muted);
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 13.5px;
+        font-weight: 500;
     }
 
     .back:hover {
         color: var(--text);
     }
 
-    .product__layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 360px;
-        gap: 48px;
-        align-items: start;
-    }
-
-    .product__main {
+    /* A header panel, then About and Included side by side, every edge shared */
+    .pd {
         display: flex;
         flex-direction: column;
-        gap: 36px;
+        gap: 20px;
     }
 
-    .product__main :global(.product__cover) {
+    .pd-hero,
+    .pd-panel {
         border-radius: var(--radius);
-        border: 1px solid var(--border-strong);
-        box-shadow: 0 40px 100px -40px color-mix(in srgb, var(--accent) 55%, transparent);
+        border: 1px solid var(--border);
+        background: var(--surface);
     }
 
-    .product__head {
+    /* Flex, not grid: Safari 15 sizes a centred grid row from the cover's natural height. */
+    .pd-hero {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 20px;
+    }
+
+    .pd-cover {
+        flex: 0 0 220px;
+    }
+
+    .pd-cover :global(.cover) {
+        border-radius: 10px;
+        border: 1px solid var(--border);
+    }
+
+    .pd-head {
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        padding-bottom: 32px;
-        border-bottom: 1px solid var(--border);
+        flex: 1 1 auto;
+        gap: 6px;
+        min-width: 0;
     }
 
     .product__title {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 16px;
+        gap: 10px;
     }
 
     .product__title h1 {
-        font-size: clamp(36px, 5vw, 52px);
-        font-weight: 800;
-        letter-spacing: -0.03em;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
     }
 
     .product__name {
-        font-size: 14px;
-        color: var(--accent);
-    }
-
-    @supports (color: color-mix(in srgb, red, red)) {
-        .product__name {
-            color: color-mix(in srgb, var(--accent) 75%, white);
-        }
+        color: var(--dim);
+        font-size: 13px;
     }
 
     .product__tagline {
-        color: #d4d4d8;
-        font-size: 21px;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 15px;
         line-height: 1.5;
     }
 
-    .buy {
-        position: sticky;
-        top: 96px;
+    .pd-buy {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        justify-content: center;
+        flex: 0 0 300px;
+        align-self: stretch;
+        gap: 10px;
+        padding-left: 28px;
+        border-left: 1px solid var(--border);
     }
 
-    .buy__card {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 28px;
-        border-radius: var(--radius);
-        background:
-            linear-gradient(var(--surface), var(--surface)) padding-box,
-            linear-gradient(160deg, color-mix(in srgb, var(--accent) 70%, transparent), var(--border) 45%) border-box;
-        border: 1px solid transparent;
-        box-shadow: var(--shadow);
+    .pd-buy :global(.btn) {
+        height: 40px;
+        font-size: 14.5px;
+    }
+
+    .pd-buy :global(.btn svg) {
+        width: 16px;
+        height: 16px;
     }
 
     .buy__label {
-        color: var(--muted);
-        font-size: 13px;
+        color: var(--dim);
+        font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.08em;
     }
 
-    .buy__soon {
-        color: var(--muted);
-    }
-
     .buy__trial {
         color: var(--muted);
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .buy__offer {
         color: #86efac;
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .buy__offer :global(svg) {
@@ -287,20 +297,40 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
         margin-right: 4px;
     }
 
-    .buybar {
-        display: none;
+    .pd-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 20px;
+    }
+
+    .pd-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 24px 28px;
+    }
+
+    .pd-label {
+        color: var(--brand-1);
+        font: 600 12.5px/1 var(--font);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .buy__soon {
+        color: var(--muted);
+        font-size: 14px;
     }
 
     .buy__list {
         display: flex;
         flex-direction: column;
         gap: 12px;
-        margin: 4px 0 0;
-        padding: 20px 0 0;
-        border-top: 1px solid var(--border);
+        margin: 0;
+        padding: 0;
         list-style: none;
-        color: #d4d4d8;
-        font-size: 15px;
+        color: #c3cad8;
+        font-size: 14px;
     }
 
     .buy__list li {
@@ -311,22 +341,23 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
 
     .buy__list :global(svg) {
         flex: none;
-        color: var(--accent);
+        color: var(--brand-1);
     }
 
     .buy__secure {
         display: flex;
         align-items: center;
-        justify-content: center;
         gap: 8px;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
         color: var(--dim);
         font-size: 13px;
     }
 
     .buy__help {
         color: var(--dim);
-        font-size: 14px;
-        text-align: center;
+        font-size: 13px;
     }
 
     .buy__help a {
@@ -335,8 +366,16 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
         text-underline-offset: 3px;
     }
 
+    .buybar {
+        display: none;
+    }
+
     .more {
-        padding-top: 120px;
+        padding-top: 72px;
+    }
+
+    .more .section__head {
+        margin-bottom: 20px;
     }
 
     .more__grid {
@@ -346,15 +385,28 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
     }
 
     @media (max-width: 960px) {
-        .product__layout {
+        .pd-hero {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .pd-cover,
+        .pd-buy {
+            flex: none;
+        }
+
+        .pd-buy {
+            padding: 18px 0 0;
+            border-left: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .pd-body {
             grid-template-columns: 1fr;
         }
 
-        .buy {
-            position: static;
-        }
-
-        /* On small screens the buy card sits below the description, so keep Buy in reach. */
+        /* Keep Buy in reach while reading the description. */
         .buybar {
             position: fixed;
             inset: auto 0 0;
@@ -364,8 +416,9 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
             justify-content: space-between;
             gap: 16px;
             padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-            background: rgb(13 15 22 / 0.9);
+            background: rgb(12 17 27 / 0.9);
             backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-top: 1px solid var(--border-strong);
         }
 
@@ -394,6 +447,10 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
     }
 
     @media (max-width: 640px) {
+        .pd-panel {
+            padding: 22px 20px;
+        }
+
         .more__grid {
             grid-template-columns: 1fr;
         }

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
-import Icon from '../components/Icon.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Terminal from '../components/Terminal.astro';
 import { CONTACT } from '../lib/paths';
@@ -14,47 +14,76 @@ const showcase = available.filter((item) => item.cover).slice(0, 3);
 
 const faq = [
     {
-        q: 'What do I get when I buy?',
-        a: 'Polar emails you a license key and your download: for the installers and add-ons, a program for your Linux server, x86_64 or ARM64. Both stay in your Polar customer portal, so you can come back for them any time.',
+        title: 'Buying and licenses',
+        items: [
+            {
+                q: 'What do I get when I buy?',
+                a: 'A license key and the download, for x86_64 and ARM64 Linux, with an installation guide. Polar emails them to you right away, and both stay in your Polar customer portal.',
+            },
+            {
+                q: 'How does the license work?',
+                a: "One key runs one site: it activates for your domain the first time you install. It checks in with Polar, and keeps working for up to 14 days if Polar can't be reached.",
+            },
+            {
+                q: 'Can I move my license to a new server?',
+                a: 'Yes. Run <code>sudo unit3d &lt;add-on&gt; release-license</code> on the old server, or deactivate the key in your Polar customer portal, then install on the new one.',
+            },
+            {
+                q: 'Is it a one-time payment?',
+                a: 'The installers and add-ons are: pay once, with updates for life. UNIT3D Desktop is a subscription, monthly or yearly. Polar handles the payment, your receipt and any sales tax; your card details never reach HDInnovations.',
+            },
+            {
+                q: 'Can I get a refund?',
+                a: "No, all sales are final. If you're unsure whether something fits your tracker, ask first: email or Discord, before you buy.",
+            },
+        ],
     },
     {
-        q: 'What do I need to run an installer?',
-        a: 'A server you can use sudo on, and for the add-ons, a working UNIT3D site. Each download comes with its own guide that walks through everything before you start.',
-    },
-    {
-        q: 'Can I move my license to a new server?',
-        a: 'Yes. Release the key on the old server with the installer\'s release-license command, or deactivate it in your Polar customer portal, then activate it on the new one.',
-    },
-    {
-        q: 'Do you take custom coding work?',
-        a: 'Yes. Features, fixes and theme work for UNIT3D are all quoted per job. Reach out by email or Discord with what you need.',
-    },
-    {
-        q: 'Can you migrate my tracker from another platform?',
-        a: 'UNIT3D Migrator is coming soon. It moves a tracker to UNIT3D, starting with NexusPHP, then the TBDev family, XBTIT and Gazelle: members, torrents with their .torrent files, forums, messages and more. Until then, get in touch for a quote.',
-    },
-    {
-        q: 'I have a question before I buy. How do I reach you?',
-        a: 'Email hdinnovations@protonmail.com, or send a friend request to HDVinnie on Discord.',
-    },
-    {
-        q: 'How do I pay?',
-        a: 'All payments go through Polar, which takes care of the payment, your receipt and any sales tax. The installers and add-ons are a one-time payment; UNIT3D Desktop is a monthly or yearly subscription. You can also donate in crypto on the donate page.',
+        title: 'Installing and running',
+        items: [
+            {
+                q: 'What does my server need?',
+                a: 'Ubuntu LTS and sudo: Ubuntu is the system we support. The UNIT3D Installer wants a fresh Ubuntu 24.04 LTS (or later LTS) server; the add-ons install next to a working UNIT3D site. Each product page lists what it needs.',
+            },
+            {
+                q: 'What does an installer change on my server?',
+                a: 'Only its own things: its files under <code>/opt/unit3d</code>, its settings under <code>/etc/unit3d</code> (root only), its own system user and services, and its own nginx file, tested with <code>nginx -t</code> and rolled back if the test fails. Every command it runs is logged.',
+            },
+            {
+                q: 'Will the Rust add-ons change what my members see?',
+                a: "No. UNIT3D Announce, RSS and API serve the same data from the same URLs as UNIT3D's own PHP: torrent clients, feed readers and API scripts keep working, just faster.",
+            },
+            {
+                q: 'Are updates included?',
+                a: 'Yes, for life. Every new release of what you bought is yours. Run <code>sudo unit3d</code> to see which add-ons have a newer one, download it from your Polar customer portal, then <code>sudo unit3d install &lt;archive&gt;</code>.',
+            },
+            {
+                q: 'Can I remove an add-on?',
+                a: 'Yes. Every installer has an <code>uninstall</code> command that takes it back out cleanly.',
+            },
+        ],
     },
 ];
----
+
+const trust = [
+    { icon: 'refresh', title: 'Updates for life', text: 'Pay once, every release is yours' },
+    { icon: 'list', title: 'Every step logged', text: 'What it ran, kept on your server' },
+    { icon: 'shield', title: 'Safe with nginx', text: 'Tested, and rolled back on failure' },
+    { icon: 'trash', title: 'Clean uninstall', text: 'Removed as cleanly as it went in' },
+] satisfies { icon: IconName; title: string; text: string }[];
+------
 
 <Base>
     <section class="hero">
         <div class="container hero__inner">
             <div class="hero__copy">
-                <span class="eyebrow">Installers &amp; add-ons for UNIT3D</span>
+                <span class="eyebrow">HDInnovations Marketplace</span>
                 <h1>
-                    Everything your tracker needs, <span class="gradient-text">installed with one command.</span>
+                    Everything your UNIT3D tracker needs, <span class="gradient-text">installed with one command.</span>
                 </h1>
                 <p class="hero__lead">
-                    Tested installers and add-ons for UNIT3D, from the people who build it. Check out with Polar,
-                    get your key and download by email, run it on your server, done.
+                    Created, tested and maintained by the people that built UNIT3D. Check out with Polar, get your
+                    key and download by email, run it on your server, done.
                 </p>
                 <ul class="hero__facts">
                     <li><Icon name="sparkles" size={16} /> {available.length} products ready</li>
@@ -78,11 +107,23 @@ const faq = [
         <div class="container">
             <div class="section__head">
                 <span class="eyebrow">Products</span>
-                <h2 class="section__title">Pick what your tracker is missing</h2>
                 <p class="section__text">
                     Each one is a single program that sets itself up on your server, checks its work, and can be
                     removed just as cleanly.
                 </p>
+            </div>
+            <div class="trust">
+                {
+                    trust.map(({ icon, title, text }) => (
+                        <div class="trust__item">
+                            <Icon name={icon} size={18} />
+                            <span>
+                                <strong>{title}</strong>
+                                {text}
+                            </span>
+                        </div>
+                    ))
+                }
             </div>
             <div class="grid">
                 {products.map((item) => <ProductCard item={item} />)}
@@ -94,7 +135,7 @@ const faq = [
         <div class="container how">
             <div class="section__head">
                 <span class="eyebrow">How it works</span>
-                <h2 class="section__title">From checkout to running in three steps</h2>
+                <p class="section__text">From checkout to running in three steps.</p>
             </div>
             <ol class="steps">
                 <li class="step">
@@ -125,23 +166,22 @@ const faq = [
         </div>
     </section>
 
-
     <section class="section" id="contact">
         <div class="container">
             <div class="custom">
                 <div class="custom__copy">
-                    <span class="eyebrow">Custom work</span>
-                    <h2 class="section__title">Need something built for you?</h2>
+                    <span class="eyebrow">Ideas</span>
+                    <h2 class="section__title">Missing something for your tracker?</h2>
                     <p class="section__text">
-                        Custom features, fixes and themes for UNIT3D, or a migration from another tracker platform.
-                        Tell me what you need and I will send you a quote.
+                        Tell me what you'd want in the marketplace. The best ideas become new add-ons, built, tested
+                        and updated for life like the rest.
                     </p>
                 </div>
                 <div class="custom__actions">
-                    <a class="btn btn--primary btn--large" href={`mailto:${CONTACT.email}`}>
-                        <Icon name="mail" /> Email me
+                    <a class="btn btn--primary btn--small" href={`mailto:${CONTACT.email}?subject=Add-on%20idea`}>
+                        <Icon name="bulb" /> Suggest an add-on
                     </a>
-                    <button class="btn btn--ghost btn--large" type="button" data-copy={CONTACT.discord}>
+                    <button class="btn btn--ghost btn--small" type="button" data-copy={CONTACT.discord}>
                         <Icon name="chat" /> Discord: <span class="mono">{CONTACT.discord}</span>
                         <span class="copied">Copied</span>
                     </button>
@@ -152,21 +192,26 @@ const faq = [
     </section>
 
     <section class="section" id="faq">
-        <div class="container faq">
+        <div class="container">
             <div class="section__head">
                 <span class="eyebrow">FAQ</span>
-                <h2 class="section__title">Questions, answered</h2>
+                <p class="section__text">Straight answers about buying, licenses and running the add-ons on your server.</p>
             </div>
-            <div class="faq__list">
+            <div class="faq">
                 {
-                    faq.map(({ q, a }) => (
-                        <details class="faq__item">
-                            <summary>
-                                {q}
-                                <span class="faq__plus" aria-hidden="true" />
-                            </summary>
-                            <p>{a}</p>
-                        </details>
+                    faq.map(({ title, items }) => (
+                        <div class="faq__group">
+                            <h3>{title}</h3>
+                            {items.map(({ q, a }) => (
+                                <details class="faq__item">
+                                    <summary>
+                                        {q}
+                                        <Icon name="chevron" size={16} />
+                                    </summary>
+                                    <p set:html={a} />
+                                </details>
+                            ))}
+                        </div>
                     ))
                 }
             </div>
@@ -176,9 +221,9 @@ const faq = [
     <section class="section section--tight" id="terms">
         <div class="container">
             <div class="terms">
-                <h2>Purchase terms</h2>
+                <h2><Icon name="alert" /> Purchase terms</h2>
                 <p>
-                    All sales are final, with no refunds, so please contact me with any questions before you buy. All
+                    <strong>All sales are final, with no refunds,</strong> so please contact me with any questions before you buy. All
                     purchases are processed by Polar.sh and are for your own use only: do not resell, share or
                     redistribute any product or service bought from HDInnovations.
                 </p>
@@ -189,12 +234,12 @@ const faq = [
 
 <style>
     .hero {
-        padding-block: 88px 40px;
+        padding-block: 64px 40px;
     }
 
     .hero__inner {
         display: grid;
-        grid-template-columns: 1.05fr 1fr;
+        grid-template-columns: 1.3fr 0.7fr;
         align-items: center;
         gap: 56px;
     }
@@ -206,16 +251,22 @@ const faq = [
     }
 
     .hero h1 {
-        font-size: clamp(42px, 5.6vw, 68px);
-        font-weight: 800;
-        letter-spacing: -0.035em;
-        line-height: 1.02;
+        color: #c9d1e1;
+        font-size: clamp(26px, 2.5vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+    }
+
+    .hero h1 .gradient-text {
+        display: block;
+        background-image: linear-gradient(180deg, #9fc0f5, #6a9cec);
     }
 
     .hero__lead {
         max-width: 560px;
         color: var(--muted);
-        font-size: 19px;
+        font-size: 17px;
     }
 
     .hero__facts {
@@ -286,6 +337,47 @@ const faq = [
         }
     }
 
+    /* What every product promises, under the hero */
+    .trust {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin-bottom: 24px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--border);
+        overflow: hidden;
+    }
+
+    .trust__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+        background: var(--surface);
+    }
+
+    .trust__item :global(svg) {
+        flex: none;
+        margin-top: 2px;
+        color: var(--brand-1);
+    }
+
+    .trust__item span {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--dim);
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .trust__item strong {
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
     .grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -340,9 +432,9 @@ const faq = [
         width: 46px;
         height: 46px;
         border-radius: 12px;
-        background: linear-gradient(135deg, rgb(59 130 246 / 0.2), rgb(139 92 246 / 0.2));
-        border: 1px solid rgb(139 92 246 / 0.3);
-        color: #c4b5fd;
+        background: rgb(77 148 255 / 0.14);
+        border: 1px solid rgb(77 148 255 / 0.35);
+        color: #86b7ff;
     }
 
     .step h3 {
@@ -358,34 +450,39 @@ const faq = [
 
 
 
+    /* Ideas: a compact band with nav-sized buttons */
     .custom {
         display: grid;
-        grid-template-columns: 1.3fr 1fr;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
         gap: 40px;
         align-items: center;
-        padding: 56px;
-        border-radius: 28px;
-        background:
-            radial-gradient(600px 300px at 0% 0%, rgb(59 130 246 / 0.18), transparent 70%),
-            radial-gradient(600px 300px at 100% 100%, rgb(139 92 246 / 0.18), transparent 70%),
-            var(--surface);
-        border: 1px solid var(--border-strong);
+        padding: 32px 36px;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
     }
 
     .custom__copy {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 10px;
     }
 
     .custom__actions {
         display: flex;
-        flex-direction: column;
-        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
     }
 
     .custom__actions .btn {
-        width: 100%;
+        gap: 8px;
+    }
+
+    .custom__actions :global(svg) {
+        width: 16px;
+        height: 16px;
     }
 
     .copied {
@@ -398,38 +495,38 @@ const faq = [
     }
 
     .custom__hint {
+        flex-basis: 100%;
+        margin-top: 2px;
         color: var(--dim);
         font-size: 13px;
         text-align: center;
     }
 
+    /* FAQ: two grouped lists with hairline rows */
     .faq {
         display: grid;
-        grid-template-columns: 1fr 1.6fr;
-        gap: 48px;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
         align-items: start;
     }
 
-    .faq .section__head {
-        position: sticky;
-        top: 110px;
-    }
-
-    .faq__list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .faq__item {
-        border-radius: var(--radius-sm);
-        background: var(--surface);
+    .faq__group {
+        padding: 8px 24px 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--border);
-        transition: border-color 0.2s ease;
+        background: var(--surface);
     }
 
-    .faq__item[open] {
-        border-color: var(--border-strong);
+    .faq__group h3 {
+        padding: 16px 0 10px;
+        color: var(--brand-1);
+        font: 600 12.5px/1 var(--font);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .faq__item + .faq__item {
+        border-top: 1px solid var(--border);
     }
 
     .faq__item summary {
@@ -437,60 +534,71 @@ const faq = [
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 20px 22px;
-        font-weight: 600;
-        font-size: 17px;
-        cursor: pointer;
+        padding: 14px 0;
         list-style: none;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
     }
 
     .faq__item summary::-webkit-details-marker {
         display: none;
     }
 
-    .faq__plus {
-        position: relative;
+    .faq__item summary :global(svg) {
         flex: none;
-        width: 14px;
-        height: 14px;
+        color: var(--dim);
+        transition:
+            transform 0.2s ease,
+            color 0.2s ease;
     }
 
-    .faq__plus::before,
-    .faq__plus::after {
-        content: '';
-        position: absolute;
-        inset: 6px 0 auto;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--muted);
-        transition: transform 0.2s ease;
+    .faq__item summary:hover :global(svg),
+    .faq__item[open] summary :global(svg) {
+        color: var(--brand-1);
     }
 
-    .faq__plus::after {
-        transform: rotate(90deg);
-    }
-
-    .faq__item[open] .faq__plus::after {
-        transform: rotate(0);
+    .faq__item[open] summary :global(svg) {
+        transform: rotate(180deg);
     }
 
     .faq__item p {
-        padding: 0 22px 22px;
+        padding: 0 28px 16px 0;
         color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.65;
     }
 
+    .faq__item p :global(code) {
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.06);
+        color: #cfe0ff;
+        font-size: 0.86em;
+    }
+
+    /* Purchase terms: read before you buy */
     .terms {
-        padding: 28px 32px;
-        border-radius: var(--radius-sm);
-        border: 1px dashed var(--border-strong);
-        color: var(--muted);
+        padding: 26px 30px;
+        border-radius: var(--radius);
+        border: 1px solid rgb(255 92 122 / 0.4);
+        border-left: 4px solid #ff5c7a;
+        background: linear-gradient(90deg, rgb(255 92 122 / 0.1), rgb(255 92 122 / 0.03));
+        color: #d3d9e6;
         font-size: 15px;
     }
 
     .terms h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         margin-bottom: 10px;
-        color: var(--text);
-        font-size: 18px;
+        color: #ff8da1;
+        font-size: 19px;
+    }
+
+    .terms strong {
+        color: #fff;
     }
 
     @media (max-width: 1100px) {
@@ -507,18 +615,28 @@ const faq = [
             grid-template-columns: 1fr;
         }
 
+        .hero h1 .gradient-text {
+            display: inline;
+        }
+
         .hero__stack {
             max-width: 560px;
             width: 100%;
             margin-inline: auto;
         }
 
-        .faq .section__head {
-            position: static;
+        .trust {
+            grid-template-columns: 1fr 1fr;
         }
 
         .custom {
-            padding: 32px 24px;
+            padding: 26px 22px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .trust {
+            grid-template-columns: 1fr;
         }
     }
 
