@@ -1,0 +1,3817 @@
+{
+  "specs": {
+    "php-default": {
+      "setup": "php-default",
+      "at": "2026-12-23T04:47:03Z",
+      "hardware": {
+        "cpu": "Intel Core Processor (Haswell, no TSX)",
+        "cores": 6,
+        "memory_mb": 11671,
+        "swap_mb": 0,
+        "disk": "sda",
+        "disk_gb": 107,
+        "disk_rotational": 1,
+        "virtualization": "kvm"
+      },
+      "software": {
+        "os": "Ubuntu 26.04 LTS",
+        "kernel": "7.0.0-28-generic",
+        "mysql": "8.4.13-0ubuntu0.26.04.1",
+        "php": "8.5.4",
+        "redis": "8.0.5",
+        "nginx": "1.28.3 (Ubuntu)",
+        "meilisearch": "1.60.1"
+      },
+      "products": {
+        "easy-uploader": "1.2.2",
+        "installer": "1.2.0",
+        "theme-pack": "1.2.1",
+        "top": "1.1.1"
+      },
+      "settings": {
+        "mysql": {
+          "innodb_buffer_pool_size_mb": 2944,
+          "innodb_flush_log_at_trx_commit": 1,
+          "log_bin": 1,
+          "sync_binlog": 1,
+          "innodb_redo_log_capacity_mb": 100,
+          "max_connections": 300,
+          "thread_cache_size": 11
+        },
+        "php_fpm": {
+          "pm": "dynamic",
+          "max_children": 5
+        },
+        "redis": {
+          "maxmemory_mb": 0,
+          "maxmemory_policy": "noeviction"
+        },
+        "queue_workers": 4
+      }
+    },
+    "php-tuner": {
+      "setup": "php-tuner",
+      "at": "2026-12-23T04:27:00Z",
+      "hardware": {
+        "cpu": "Intel Core Processor (Haswell, no TSX)",
+        "cores": 6,
+        "memory_mb": 11671,
+        "swap_mb": 2559,
+        "disk": "sda",
+        "disk_gb": 107,
+        "disk_rotational": 1,
+        "virtualization": "kvm"
+      },
+      "software": {
+        "os": "Ubuntu 26.04 LTS",
+        "kernel": "7.0.0-28-generic",
+        "mysql": "8.4.13-0ubuntu0.26.04.1",
+        "php": "8.5.4",
+        "redis": "8.0.5",
+        "nginx": "1.28.3 (Ubuntu)",
+        "meilisearch": "1.60.1"
+      },
+      "products": {
+        "easy-uploader": "1.2.2",
+        "installer": "1.2.0",
+        "theme-pack": "1.2.1",
+        "top": "1.1.1",
+        "tuner": "1.1.0"
+      },
+      "settings": {
+        "mysql": {
+          "innodb_buffer_pool_size_mb": 5120,
+          "innodb_flush_log_at_trx_commit": 2,
+          "log_bin": 0,
+          "sync_binlog": 1,
+          "innodb_redo_log_capacity_mb": 2560,
+          "max_connections": 300,
+          "thread_cache_size": 51
+        },
+        "php_fpm": {
+          "pm": "static",
+          "max_children": 29
+        },
+        "redis": {
+          "maxmemory_mb": 512,
+          "maxmemory_policy": "volatile-lru"
+        },
+        "queue_workers": 6
+      }
+    },
+    "rust-default": {
+      "setup": "rust-default",
+      "at": "2026-12-23T05:15:44Z",
+      "hardware": {
+        "cpu": "Intel Core Processor (Haswell, no TSX)",
+        "cores": 6,
+        "memory_mb": 11671,
+        "swap_mb": 0,
+        "disk": "sda",
+        "disk_gb": 107,
+        "disk_rotational": 1,
+        "virtualization": "kvm"
+      },
+      "software": {
+        "os": "Ubuntu 26.04 LTS",
+        "kernel": "7.0.0-28-generic",
+        "mysql": "8.4.13-0ubuntu0.26.04.1",
+        "php": "8.5.4",
+        "redis": "8.0.5",
+        "nginx": "1.28.3 (Ubuntu)",
+        "meilisearch": "1.60.1"
+      },
+      "products": {
+        "announce": "1.2.1",
+        "api": "1.2.1",
+        "easy-uploader": "1.2.2",
+        "installer": "1.2.0",
+        "rss": "1.2.0",
+        "theme-pack": "1.2.1",
+        "top": "1.1.1"
+      },
+      "settings": {
+        "mysql": {
+          "innodb_buffer_pool_size_mb": 2944,
+          "innodb_flush_log_at_trx_commit": 1,
+          "log_bin": 1,
+          "sync_binlog": 1,
+          "innodb_redo_log_capacity_mb": 100,
+          "max_connections": 300,
+          "thread_cache_size": 11
+        },
+        "php_fpm": {
+          "pm": "dynamic",
+          "max_children": 5
+        },
+        "redis": {
+          "maxmemory_mb": 0,
+          "maxmemory_policy": "noeviction"
+        },
+        "queue_workers": 4
+      }
+    },
+    "rust-tuner": {
+      "setup": "rust-tuner",
+      "at": "2026-12-23T03:52:02Z",
+      "hardware": {
+        "cpu": "Intel Core Processor (Haswell, no TSX)",
+        "cores": 6,
+        "memory_mb": 11671,
+        "swap_mb": 2559,
+        "disk": "sda",
+        "disk_gb": 107,
+        "disk_rotational": 1,
+        "virtualization": "kvm"
+      },
+      "software": {
+        "os": "Ubuntu 26.04 LTS",
+        "kernel": "7.0.0-28-generic",
+        "mysql": "8.4.13-0ubuntu0.26.04.1",
+        "php": "8.5.4",
+        "redis": "8.0.5",
+        "nginx": "1.28.3 (Ubuntu)",
+        "meilisearch": "1.60.1"
+      },
+      "products": {
+        "announce": "1.2.1",
+        "api": "1.2.1",
+        "easy-uploader": "1.2.2",
+        "installer": "1.2.0",
+        "rss": "1.2.0",
+        "theme-pack": "1.2.1",
+        "top": "1.1.1",
+        "tuner": "1.1.0"
+      },
+      "settings": {
+        "mysql": {
+          "innodb_buffer_pool_size_mb": 5120,
+          "innodb_flush_log_at_trx_commit": 2,
+          "log_bin": 0,
+          "sync_binlog": 1,
+          "innodb_redo_log_capacity_mb": 2560,
+          "max_connections": 300,
+          "thread_cache_size": 51
+        },
+        "php_fpm": {
+          "pm": "static",
+          "max_children": 29
+        },
+        "redis": {
+          "maxmemory_mb": 512,
+          "maxmemory_policy": "volatile-lru"
+        },
+        "queue_workers": 6
+      }
+    }
+  },
+  "kinds": {
+    "announce": {
+      "title": "Announce",
+      "addon": "UNIT3D Announce",
+      "peak": 3000,
+      "setups": {
+        "php-default": {
+          "label": "UNIT3D",
+          "peak": {
+            "rate": 151,
+            "rate_runs": [
+              149,
+              151,
+              150
+            ],
+            "latency_ms": {
+              "50": 33013.8,
+              "75": 44630.0,
+              "90": 50462.7,
+              "99": 55410.7,
+              "99.9": 55935.0,
+              "100": 56000.5
+            },
+            "p50_ms": 33013.8,
+            "p99_ms": 55410.7,
+            "p50_ms_runs": [
+              32636.9,
+              33013.8,
+              33407.0
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 724,
+            "queue_drain_s": 3,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 3.87,
+            "cpu_by_service": {
+              "mysql": 1.02,
+              "nginx": 0.04,
+              "php-fpm": 2.21,
+              "redis-server": 0.26,
+              "unit3d-queue": 0.33
+            },
+            "memory_mb": {
+              "meilisearch": 13,
+              "mysql": 1391,
+              "nginx": 58,
+              "php-fpm": 21,
+              "redis-server": 82,
+              "unit3d-queue": 95
+            },
+            "system": {
+              "load1": {
+                "avg": 8.11,
+                "peak": 8.53
+              },
+              "cpu_pct": {
+                "avg": 73.38,
+                "peak": 78.81
+              },
+              "cpu_site_pct": {
+                "avg": 86.74,
+                "peak": 93.39
+              },
+              "memory_used_mb": {
+                "avg": 2635.72,
+                "peak": 2707
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 1.65,
+                "peak": 14.03
+              },
+              "disk_write_mbps": {
+                "avg": 10.84,
+                "peak": 34.24
+              },
+              "disk_read_iops": {
+                "avg": 84.53,
+                "peak": 141.01
+              },
+              "disk_write_iops": {
+                "avg": 1201.44,
+                "peak": 1878.84
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 12.7,
+                  "peak": 12.7
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.023,
+                  "peak": 1.35
+                },
+                "memory_mb": {
+                  "avg": 1351.8,
+                  "peak": 1391.3
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.044,
+                  "peak": 0.32
+                },
+                "memory_mb": {
+                  "avg": 57.6,
+                  "peak": 57.6
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.206,
+                  "peak": 3.155
+                },
+                "memory_mb": {
+                  "avg": 21.2,
+                  "peak": 21.3
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.264,
+                  "peak": 0.786
+                },
+                "memory_mb": {
+                  "avg": 68.6,
+                  "peak": 81.7
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.333,
+                  "peak": 0.731
+                },
+                "memory_mb": {
+                  "avg": 92.7,
+                  "peak": 95.4
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 146,
+            "rate_runs": [
+              142,
+              146,
+              148
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.13,
+            "cpu_by_service": {
+              "mysql": 1.01,
+              "nginx": 0.05,
+              "php-fpm": 2.16,
+              "redis-server": 0.25,
+              "unit3d-queue": 0.67
+            },
+            "memory_mb": {
+              "meilisearch": 13,
+              "mysql": 1560,
+              "nginx": 59,
+              "php-fpm": 21,
+              "redis-server": 90,
+              "unit3d-queue": 191
+            },
+            "system": {
+              "load1": {
+                "avg": 7.95,
+                "peak": 8.33
+              },
+              "cpu_pct": {
+                "avg": 72.1,
+                "peak": 78.61
+              },
+              "cpu_site_pct": {
+                "avg": 85.13,
+                "peak": 92.34
+              },
+              "memory_used_mb": {
+                "avg": 2865.8,
+                "peak": 2892
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 0.05,
+                "peak": 0.74
+              },
+              "disk_write_mbps": {
+                "avg": 10.91,
+                "peak": 19.24
+              },
+              "disk_read_iops": {
+                "avg": 3.18,
+                "peak": 47.63
+              },
+              "disk_write_iops": {
+                "avg": 1210.04,
+                "peak": 1802.86
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.002
+                },
+                "memory_mb": {
+                  "avg": 12.7,
+                  "peak": 12.7
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.012,
+                  "peak": 1.319
+                },
+                "memory_mb": {
+                  "avg": 1559.3,
+                  "peak": 1560.1
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.047,
+                  "peak": 0.29
+                },
+                "memory_mb": {
+                  "avg": 58.6,
+                  "peak": 58.6
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.156,
+                  "peak": 2.74
+                },
+                "memory_mb": {
+                  "avg": 21.1,
+                  "peak": 21.3
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.25,
+                  "peak": 0.3
+                },
+                "memory_mb": {
+                  "avg": 83.6,
+                  "peak": 89.8
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.668,
+                  "peak": 1.064
+                },
+                "memory_mb": {
+                  "avg": 188.4,
+                  "peak": 190.7
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "php-tuner": {
+          "label": "UNIT3D + Tuner",
+          "peak": {
+            "rate": 175,
+            "rate_runs": [
+              182,
+              175,
+              179
+            ],
+            "latency_ms": {
+              "50": 32620.5,
+              "75": 44630.0,
+              "90": 51150.8,
+              "99": 55181.3,
+              "99.9": 55509.0,
+              "100": 55574.5
+            },
+            "p50_ms": 32620.5,
+            "p99_ms": 55181.3,
+            "p50_ms_runs": [
+              32489.5,
+              32620.5,
+              33390.6
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 846,
+            "queue_drain_s": 2,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 4.6,
+            "cpu_by_service": {
+              "mysql": 1.11,
+              "nginx": 0.06,
+              "php-fpm": 2.62,
+              "redis-server": 0.22,
+              "unit3d-queue": 0.58
+            },
+            "memory_mb": {
+              "meilisearch": 24,
+              "mysql": 1825,
+              "nginx": 61,
+              "php-fpm": 103,
+              "redis-server": 95,
+              "unit3d-queue": 238
+            },
+            "system": {
+              "load1": {
+                "avg": 28.04,
+                "peak": 30.19
+              },
+              "cpu_pct": {
+                "avg": 82.38,
+                "peak": 88.93
+              },
+              "cpu_site_pct": {
+                "avg": 97.35,
+                "peak": 100.0
+              },
+              "memory_used_mb": {
+                "avg": 3077.93,
+                "peak": 3155
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 1.55,
+                "peak": 7.68
+              },
+              "disk_write_mbps": {
+                "avg": 2.22,
+                "peak": 30.31
+              },
+              "disk_read_iops": {
+                "avg": 92.29,
+                "peak": 216.35
+              },
+              "disk_write_iops": {
+                "avg": 98.82,
+                "peak": 1539.95
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 23.8,
+                  "peak": 23.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.114,
+                  "peak": 1.479
+                },
+                "memory_mb": {
+                  "avg": 1782.9,
+                  "peak": 1824.6
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.059,
+                  "peak": 0.222
+                },
+                "memory_mb": {
+                  "avg": 60.4,
+                  "peak": 60.7
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.625,
+                  "peak": 3.882
+                },
+                "memory_mb": {
+                  "avg": 102.4,
+                  "peak": 103.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.221,
+                  "peak": 0.627
+                },
+                "memory_mb": {
+                  "avg": 79.8,
+                  "peak": 94.6
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.576,
+                  "peak": 1.256
+                },
+                "memory_mb": {
+                  "avg": 236.7,
+                  "peak": 238.5
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 178,
+            "rate_runs": [
+              176,
+              178,
+              185
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.65,
+            "cpu_by_service": {
+              "mysql": 1.09,
+              "nginx": 0.06,
+              "php-fpm": 2.59,
+              "redis-server": 0.21,
+              "unit3d-queue": 0.69
+            },
+            "memory_mb": {
+              "meilisearch": 24,
+              "mysql": 1907,
+              "nginx": 66,
+              "php-fpm": 88,
+              "redis-server": 105,
+              "unit3d-queue": 238
+            },
+            "system": {
+              "load1": {
+                "avg": 30.24,
+                "peak": 31.72
+              },
+              "cpu_pct": {
+                "avg": 81.07,
+                "peak": 85.24
+              },
+              "cpu_site_pct": {
+                "avg": 95.87,
+                "peak": 99.8
+              },
+              "memory_used_mb": {
+                "avg": 3219.97,
+                "peak": 3259
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 0.04,
+                "peak": 0.57
+              },
+              "disk_write_mbps": {
+                "avg": 1.99,
+                "peak": 22.42
+              },
+              "disk_read_iops": {
+                "avg": 2.32,
+                "peak": 36.73
+              },
+              "disk_write_iops": {
+                "avg": 111.8,
+                "peak": 1784.76
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 23.8,
+                  "peak": 23.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.092,
+                  "peak": 1.529
+                },
+                "memory_mb": {
+                  "avg": 1906.6,
+                  "peak": 1907.2
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.063,
+                  "peak": 0.339
+                },
+                "memory_mb": {
+                  "avg": 66.0,
+                  "peak": 66.0
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.592,
+                  "peak": 3.834
+                },
+                "memory_mb": {
+                  "avg": 87.1,
+                  "peak": 88.4
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.206,
+                  "peak": 0.259
+                },
+                "memory_mb": {
+                  "avg": 98.1,
+                  "peak": 105.3
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.695,
+                  "peak": 1.472
+                },
+                "memory_mb": {
+                  "avg": 230.5,
+                  "peak": 238.5
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-default": {
+          "label": "UNIT3D + add-on",
+          "peak": {
+            "rate": 2950,
+            "rate_runs": [
+              2950,
+              2950,
+              2950
+            ],
+            "latency_ms": {
+              "50": 4.6,
+              "75": 6.1,
+              "90": 8.5,
+              "99": 24.1,
+              "99.9": 75.2,
+              "100": 142.7
+            },
+            "p50_ms": 4.6,
+            "p99_ms": 24.1,
+            "p50_ms_runs": [
+              4.5,
+              4.6,
+              4.7
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 1.92,
+            "cpu_by_service": {
+              "mysql": 0.96,
+              "nginx": 0.55,
+              "php-fpm": 0.01,
+              "unit3d-announce": 0.39
+            },
+            "memory_mb": {
+              "meilisearch": 41,
+              "mysql": 3946,
+              "nginx": 58,
+              "php-fpm": 18,
+              "redis-server": 3,
+              "unit3d-announce": 360,
+              "unit3d-api": 5,
+              "unit3d-queue": 176,
+              "unit3d-rss": 5
+            },
+            "system": {
+              "load1": {
+                "avg": 1.39,
+                "peak": 1.49
+              },
+              "cpu_pct": {
+                "avg": 37.24,
+                "peak": 57.12
+              },
+              "cpu_site_pct": {
+                "avg": 39.07,
+                "peak": 62.43
+              },
+              "memory_used_mb": {
+                "avg": 5575.43,
+                "peak": 5656
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 11.77,
+                "peak": 34.53
+              },
+              "disk_write_mbps": {
+                "avg": 115.85,
+                "peak": 190.92
+              },
+              "disk_read_iops": {
+                "avg": 724.74,
+                "peak": 2212.98
+              },
+              "disk_write_iops": {
+                "avg": 4291.71,
+                "peak": 6410.39
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 40.8,
+                  "peak": 40.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.962,
+                  "peak": 2.057
+                },
+                "memory_mb": {
+                  "avg": 3930.1,
+                  "peak": 3945.6
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.552,
+                  "peak": 0.839
+                },
+                "memory_mb": {
+                  "avg": 57.5,
+                  "peak": 57.5
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.008,
+                  "peak": 0.346
+                },
+                "memory_mb": {
+                  "avg": 16.5,
+                  "peak": 17.8
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-announce": {
+                "cpu_cores": {
+                  "avg": 0.387,
+                  "peak": 0.503
+                },
+                "memory_mb": {
+                  "avg": 336.3,
+                  "peak": 359.5
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 3.8,
+                  "peak": 5.0
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 3.8,
+                  "peak": 4.9
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 11853,
+            "rate_runs": [
+              11598,
+              11853,
+              12126
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.57,
+            "cpu_by_service": {
+              "mysql": 1.16,
+              "nginx": 2.09,
+              "redis-server": 0.01,
+              "unit3d-announce": 1.31
+            },
+            "memory_mb": {
+              "meilisearch": 41,
+              "mysql": 4010,
+              "nginx": 61,
+              "php-fpm": 21,
+              "redis-server": 3,
+              "unit3d-announce": 603,
+              "unit3d-api": 5,
+              "unit3d-queue": 176,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 8.69,
+                "peak": 9.17
+              },
+              "cpu_pct": {
+                "avg": 88.89,
+                "peak": 97.51
+              },
+              "cpu_site_pct": {
+                "avg": 92.47,
+                "peak": 99.8
+              },
+              "memory_used_mb": {
+                "avg": 5929.4,
+                "peak": 6011
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 11.62,
+                "peak": 32.63
+              },
+              "disk_write_mbps": {
+                "avg": 130.34,
+                "peak": 205.71
+              },
+              "disk_read_iops": {
+                "avg": 645.37,
+                "peak": 1616.58
+              },
+              "disk_write_iops": {
+                "avg": 4900.55,
+                "peak": 6816.23
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 40.8,
+                  "peak": 40.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.164,
+                  "peak": 1.771
+                },
+                "memory_mb": {
+                  "avg": 4002.9,
+                  "peak": 4009.8
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 2.088,
+                  "peak": 2.772
+                },
+                "memory_mb": {
+                  "avg": 61.2,
+                  "peak": 61.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 21.0,
+                  "peak": 21.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.005,
+                  "peak": 0.009
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-announce": {
+                "cpu_cores": {
+                  "avg": 1.311,
+                  "peak": 1.69
+                },
+                "memory_mb": {
+                  "avg": 559.3,
+                  "peak": 603.2
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 3.8,
+                  "peak": 4.6
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 3.6,
+                  "peak": 4.5
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-tuner": {
+          "label": "UNIT3D + add-on + Tuner",
+          "peak": {
+            "rate": 2951,
+            "rate_runs": [
+              2950,
+              2951,
+              2951
+            ],
+            "latency_ms": {
+              "50": 4.4,
+              "75": 5.6,
+              "90": 7.0,
+              "99": 20.8,
+              "99.9": 58.2,
+              "100": 108.9
+            },
+            "p50_ms": 4.4,
+            "p99_ms": 20.8,
+            "p50_ms_runs": [
+              4.2,
+              4.4,
+              4.4
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 1.48,
+            "cpu_by_service": {
+              "mysql": 0.52,
+              "nginx": 0.55,
+              "unit3d-announce": 0.4
+            },
+            "memory_mb": {
+              "meilisearch": 24,
+              "mysql": 5603,
+              "nginx": 58,
+              "php-fpm": 15,
+              "redis-server": 3,
+              "unit3d-announce": 450,
+              "unit3d-api": 14,
+              "unit3d-queue": 264,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 1.83,
+                "peak": 2.46
+              },
+              "cpu_pct": {
+                "avg": 29.73,
+                "peak": 45.68
+              },
+              "cpu_site_pct": {
+                "avg": 29.86,
+                "peak": 49.6
+              },
+              "memory_used_mb": {
+                "avg": 7109.75,
+                "peak": 7220
+              },
+              "swap_used_mb": {
+                "avg": 259.4,
+                "peak": 260
+              },
+              "disk_read_mbps": {
+                "avg": 3.0,
+                "peak": 17.51
+              },
+              "disk_write_mbps": {
+                "avg": 10.38,
+                "peak": 17.38
+              },
+              "disk_read_iops": {
+                "avg": 159.81,
+                "peak": 619.14
+              },
+              "disk_write_iops": {
+                "avg": 308.13,
+                "peak": 547.97
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 23.8,
+                  "peak": 23.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.523,
+                  "peak": 1.41
+                },
+                "memory_mb": {
+                  "avg": 5525.6,
+                  "peak": 5603.0
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.549,
+                  "peak": 0.755
+                },
+                "memory_mb": {
+                  "avg": 57.7,
+                  "peak": 57.8
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 14.9,
+                  "peak": 14.9
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-announce": {
+                "cpu_cores": {
+                  "avg": 0.4,
+                  "peak": 0.517
+                },
+                "memory_mb": {
+                  "avg": 427.7,
+                  "peak": 449.7
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 13.1,
+                  "peak": 14.0
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.008
+                },
+                "memory_mb": {
+                  "avg": 263.6,
+                  "peak": 263.6
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 3.6,
+                  "peak": 4.5
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 14999,
+            "rate_runs": [
+              14624,
+              14999,
+              15112
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.58,
+            "cpu_by_service": {
+              "mysql": 0.53,
+              "nginx": 2.49,
+              "unit3d-announce": 1.56
+            },
+            "memory_mb": {
+              "meilisearch": 24,
+              "mysql": 5892,
+              "nginx": 59,
+              "php-fpm": 15,
+              "redis-server": 3,
+              "unit3d-announce": 855,
+              "unit3d-api": 14,
+              "unit3d-queue": 264,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 8.37,
+                "peak": 9.13
+              },
+              "cpu_pct": {
+                "avg": 89.46,
+                "peak": 97.21
+              },
+              "cpu_site_pct": {
+                "avg": 91.94,
+                "peak": 99.81
+              },
+              "memory_used_mb": {
+                "avg": 7836.1,
+                "peak": 7909
+              },
+              "swap_used_mb": {
+                "avg": 260.67,
+                "peak": 261
+              },
+              "disk_read_mbps": {
+                "avg": 1.85,
+                "peak": 14.02
+              },
+              "disk_write_mbps": {
+                "avg": 11.61,
+                "peak": 18.1
+              },
+              "disk_read_iops": {
+                "avg": 16.42,
+                "peak": 121.53
+              },
+              "disk_write_iops": {
+                "avg": 345.08,
+                "peak": 589.39
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 23.8,
+                  "peak": 23.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.526,
+                  "peak": 1.498
+                },
+                "memory_mb": {
+                  "avg": 5887.9,
+                  "peak": 5891.5
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 2.491,
+                  "peak": 3.1
+                },
+                "memory_mb": {
+                  "avg": 59.4,
+                  "peak": 59.4
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 14.9,
+                  "peak": 14.9
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-announce": {
+                "cpu_cores": {
+                  "avg": 1.558,
+                  "peak": 1.906
+                },
+                "memory_mb": {
+                  "avg": 787.2,
+                  "peak": 855.0
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 13.2,
+                  "peak": 13.9
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 263.6,
+                  "peak": 263.6
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 3.8,
+                  "peak": 4.5
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        }
+      }
+    },
+    "api": {
+      "title": "API",
+      "addon": "UNIT3D API",
+      "peak": 35,
+      "setups": {
+        "php-default": {
+          "label": "UNIT3D",
+          "peak": {
+            "rate": 35,
+            "rate_runs": [
+              35,
+              35,
+              35
+            ],
+            "latency_ms": {
+              "50": 270.1,
+              "75": 387.3,
+              "90": 470.8,
+              "99": 557.1,
+              "99.9": 646.1,
+              "100": 663.6
+            },
+            "p50_ms": 270.1,
+            "p99_ms": 557.1,
+            "p50_ms_runs": [
+              250.2,
+              270.1,
+              277.0
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 1.04,
+            "cpu_by_service": {
+              "meilisearch": 0.1,
+              "mysql": 0.14,
+              "nginx": 0.02,
+              "php-fpm": 0.75,
+              "redis-server": 0.04
+            },
+            "memory_mb": {
+              "meilisearch": 81,
+              "mysql": 1615,
+              "nginx": 59,
+              "php-fpm": 33,
+              "redis-server": 85,
+              "unit3d-queue": 183
+            },
+            "system": {
+              "load1": {
+                "avg": 3.29,
+                "peak": 4.14
+              },
+              "cpu_pct": {
+                "avg": 18.37,
+                "peak": 30.83
+              },
+              "cpu_site_pct": {
+                "avg": 21.12,
+                "peak": 32.2
+              },
+              "memory_used_mb": {
+                "avg": 3024.08,
+                "peak": 3071
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 1.58,
+                "peak": 10.58
+              },
+              "disk_write_mbps": {
+                "avg": 5.05,
+                "peak": 18.49
+              },
+              "disk_read_iops": {
+                "avg": 53.27,
+                "peak": 339.34
+              },
+              "disk_write_iops": {
+                "avg": 379.28,
+                "peak": 797.8
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.098,
+                  "peak": 0.284
+                },
+                "memory_mb": {
+                  "avg": 48.1,
+                  "peak": 81.0
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.138,
+                  "peak": 0.224
+                },
+                "memory_mb": {
+                  "avg": 1610.5,
+                  "peak": 1615.2
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.022,
+                  "peak": 0.086
+                },
+                "memory_mb": {
+                  "avg": 59.2,
+                  "peak": 59.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.746,
+                  "peak": 1.159
+                },
+                "memory_mb": {
+                  "avg": 22.7,
+                  "peak": 32.7
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.036,
+                  "peak": 0.264
+                },
+                "memory_mb": {
+                  "avg": 74.3,
+                  "peak": 84.6
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 183.3,
+                  "peak": 183.3
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 141,
+            "rate_runs": [
+              140,
+              141,
+              143
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 3.84,
+            "cpu_by_service": {
+              "meilisearch": 0.3,
+              "mysql": 0.49,
+              "nginx": 0.09,
+              "php-fpm": 2.83,
+              "redis-server": 0.12
+            },
+            "memory_mb": {
+              "meilisearch": 113,
+              "mysql": 1641,
+              "nginx": 59,
+              "php-fpm": 38,
+              "redis-server": 133,
+              "unit3d-queue": 183
+            },
+            "system": {
+              "load1": {
+                "avg": 3.71,
+                "peak": 4.19
+              },
+              "cpu_pct": {
+                "avg": 66.93,
+                "peak": 76.33
+              },
+              "cpu_site_pct": {
+                "avg": 77.99,
+                "peak": 83.67
+              },
+              "memory_used_mb": {
+                "avg": 3145.0,
+                "peak": 3214
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 0.85,
+                "peak": 4.81
+              },
+              "disk_write_mbps": {
+                "avg": 7.72,
+                "peak": 31.07
+              },
+              "disk_read_iops": {
+                "avg": 35.02,
+                "peak": 114.63
+              },
+              "disk_write_iops": {
+                "avg": 1036.45,
+                "peak": 1763.92
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.301,
+                  "peak": 0.481
+                },
+                "memory_mb": {
+                  "avg": 69.0,
+                  "peak": 112.7
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.495,
+                  "peak": 0.552
+                },
+                "memory_mb": {
+                  "avg": 1635.8,
+                  "peak": 1641.2
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.087,
+                  "peak": 0.102
+                },
+                "memory_mb": {
+                  "avg": 59.0,
+                  "peak": 59.0
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.834,
+                  "peak": 3.11
+                },
+                "memory_mb": {
+                  "avg": 30.0,
+                  "peak": 37.5
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.12,
+                  "peak": 0.482
+                },
+                "memory_mb": {
+                  "avg": 117.6,
+                  "peak": 132.8
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 183.3,
+                  "peak": 183.3
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "php-tuner": {
+          "label": "UNIT3D + Tuner",
+          "peak": {
+            "rate": 35,
+            "rate_runs": [
+              35,
+              35,
+              35
+            ],
+            "latency_ms": {
+              "50": 196.4,
+              "75": 248.6,
+              "90": 277.5,
+              "99": 315.4,
+              "99.9": 349.7,
+              "100": 431.9
+            },
+            "p50_ms": 196.4,
+            "p99_ms": 315.4,
+            "p50_ms_runs": [
+              192.8,
+              196.4,
+              205.7
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 0.99,
+            "cpu_by_service": {
+              "meilisearch": 0.09,
+              "mysql": 0.12,
+              "nginx": 0.02,
+              "php-fpm": 0.72,
+              "redis-server": 0.03
+            },
+            "memory_mb": {
+              "meilisearch": 124,
+              "mysql": 1946,
+              "nginx": 66,
+              "php-fpm": 136,
+              "redis-server": 112,
+              "unit3d-queue": 283
+            },
+            "system": {
+              "load1": {
+                "avg": 4.04,
+                "peak": 5.92
+              },
+              "cpu_pct": {
+                "avg": 17.32,
+                "peak": 30.85
+              },
+              "cpu_site_pct": {
+                "avg": 19.92,
+                "peak": 35.32
+              },
+              "memory_used_mb": {
+                "avg": 3435.7,
+                "peak": 3506
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 1.8,
+                "peak": 13.32
+              },
+              "disk_write_mbps": {
+                "avg": 1.96,
+                "peak": 26.25
+              },
+              "disk_read_iops": {
+                "avg": 18.55,
+                "peak": 101.19
+              },
+              "disk_write_iops": {
+                "avg": 80.39,
+                "peak": 557.24
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.09,
+                  "peak": 0.23
+                },
+                "memory_mb": {
+                  "avg": 85.5,
+                  "peak": 124.4
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.124,
+                  "peak": 0.219
+                },
+                "memory_mb": {
+                  "avg": 1941.4,
+                  "peak": 1946.3
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.02,
+                  "peak": 0.061
+                },
+                "memory_mb": {
+                  "avg": 66.5,
+                  "peak": 66.5
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.724,
+                  "peak": 1.235
+                },
+                "memory_mb": {
+                  "avg": 122.4,
+                  "peak": 135.9
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.031,
+                  "peak": 0.327
+                },
+                "memory_mb": {
+                  "avg": 104.1,
+                  "peak": 111.7
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 282.6,
+                  "peak": 282.6
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 182,
+            "rate_runs": [
+              178,
+              182,
+              182
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.75,
+            "cpu_by_service": {
+              "meilisearch": 0.36,
+              "mysql": 0.56,
+              "nginx": 0.1,
+              "php-fpm": 3.6,
+              "redis-server": 0.12
+            },
+            "memory_mb": {
+              "meilisearch": 177,
+              "mysql": 1969,
+              "nginx": 67,
+              "php-fpm": 145,
+              "redis-server": 161,
+              "unit3d-queue": 283
+            },
+            "system": {
+              "load1": {
+                "avg": 23.17,
+                "peak": 24.65
+              },
+              "cpu_pct": {
+                "avg": 81.62,
+                "peak": 87.75
+              },
+              "cpu_site_pct": {
+                "avg": 95.46,
+                "peak": 100.0
+              },
+              "memory_used_mb": {
+                "avg": 3539.47,
+                "peak": 3602
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 3.19,
+                "peak": 12.59
+              },
+              "disk_write_mbps": {
+                "avg": 2.27,
+                "peak": 31.61
+              },
+              "disk_read_iops": {
+                "avg": 53.83,
+                "peak": 134.36
+              },
+              "disk_write_iops": {
+                "avg": 81.07,
+                "peak": 1058.12
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.365,
+                  "peak": 0.48
+                },
+                "memory_mb": {
+                  "avg": 115.3,
+                  "peak": 177.0
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.559,
+                  "peak": 0.684
+                },
+                "memory_mb": {
+                  "avg": 1961.3,
+                  "peak": 1969.2
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.105,
+                  "peak": 0.157
+                },
+                "memory_mb": {
+                  "avg": 66.6,
+                  "peak": 66.6
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 3.599,
+                  "peak": 3.856
+                },
+                "memory_mb": {
+                  "avg": 127.7,
+                  "peak": 144.6
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.119,
+                  "peak": 0.571
+                },
+                "memory_mb": {
+                  "avg": 143.2,
+                  "peak": 160.9
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 282.6,
+                  "peak": 282.6
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-default": {
+          "label": "UNIT3D + add-on",
+          "peak": {
+            "rate": 35,
+            "rate_runs": [
+              35,
+              35,
+              35
+            ],
+            "latency_ms": {
+              "50": 41.0,
+              "75": 60.2,
+              "90": 84.2,
+              "99": 126.0,
+              "99.9": 148.0,
+              "100": 173.1
+            },
+            "p50_ms": 41.0,
+            "p99_ms": 126.0,
+            "p50_ms_runs": [
+              40.8,
+              41.0,
+              41.2
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 0.31,
+            "cpu_by_service": {
+              "meilisearch": 0.13,
+              "mysql": 0.09,
+              "nginx": 0.03,
+              "redis-server": 0.01,
+              "unit3d-api": 0.05
+            },
+            "memory_mb": {
+              "meilisearch": 64,
+              "mysql": 4076,
+              "nginx": 61,
+              "php-fpm": 19,
+              "redis-server": 3,
+              "unit3d-api": 244,
+              "unit3d-queue": 176,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 4.46,
+                "peak": 6.76
+              },
+              "cpu_pct": {
+                "avg": 6.41,
+                "peak": 19.97
+              },
+              "cpu_site_pct": {
+                "avg": 6.55,
+                "peak": 15.03
+              },
+              "memory_used_mb": {
+                "avg": 5581.52,
+                "peak": 5614
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 63.04,
+                "peak": 150.22
+              },
+              "disk_write_mbps": {
+                "avg": 4.52,
+                "peak": 13.86
+              },
+              "disk_read_iops": {
+                "avg": 257.59,
+                "peak": 832.85
+              },
+              "disk_write_iops": {
+                "avg": 229.76,
+                "peak": 635.42
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.131,
+                  "peak": 0.299
+                },
+                "memory_mb": {
+                  "avg": 59.4,
+                  "peak": 64.2
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.09,
+                  "peak": 0.212
+                },
+                "memory_mb": {
+                  "avg": 4075.9,
+                  "peak": 4075.9
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.026,
+                  "peak": 0.095
+                },
+                "memory_mb": {
+                  "avg": 61.2,
+                  "peak": 61.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 19.0,
+                  "peak": 19.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.005,
+                  "peak": 0.009
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.053,
+                  "peak": 0.109
+                },
+                "memory_mb": {
+                  "avg": 218.9,
+                  "peak": 244.4
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 3.6,
+                  "peak": 4.5
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 743,
+            "rate_runs": [
+              715,
+              743,
+              763
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.14,
+            "cpu_by_service": {
+              "meilisearch": 1.65,
+              "mysql": 1.24,
+              "nginx": 0.42,
+              "unit3d-api": 0.83
+            },
+            "memory_mb": {
+              "meilisearch": 102,
+              "mysql": 4076,
+              "nginx": 61,
+              "php-fpm": 19,
+              "redis-server": 3,
+              "unit3d-api": 732,
+              "unit3d-queue": 176,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 17.43,
+                "peak": 18.47
+              },
+              "cpu_pct": {
+                "avg": 80.68,
+                "peak": 87.23
+              },
+              "cpu_site_pct": {
+                "avg": 88.24,
+                "peak": 94.58
+              },
+              "memory_used_mb": {
+                "avg": 6124.4,
+                "peak": 6140
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 1331.91,
+                "peak": 1679.17
+              },
+              "disk_write_mbps": {
+                "avg": 8.01,
+                "peak": 21.04
+              },
+              "disk_read_iops": {
+                "avg": 5053.71,
+                "peak": 7060.16
+              },
+              "disk_write_iops": {
+                "avg": 1380.57,
+                "peak": 3182.2
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 1.645,
+                  "peak": 1.952
+                },
+                "memory_mb": {
+                  "avg": 96.3,
+                  "peak": 102.0
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.244,
+                  "peak": 1.811
+                },
+                "memory_mb": {
+                  "avg": 4075.9,
+                  "peak": 4075.9
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.421,
+                  "peak": 0.531
+                },
+                "memory_mb": {
+                  "avg": 61.2,
+                  "peak": 61.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 19.0,
+                  "peak": 19.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.83,
+                  "peak": 0.984
+                },
+                "memory_mb": {
+                  "avg": 728.3,
+                  "peak": 732.4
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 3.5,
+                  "peak": 4.5
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-tuner": {
+          "label": "UNIT3D + add-on + Tuner",
+          "peak": {
+            "rate": 35,
+            "rate_runs": [
+              35,
+              35,
+              35
+            ],
+            "latency_ms": {
+              "50": 36.7,
+              "75": 53.3,
+              "90": 74.0,
+              "99": 111.0,
+              "99.9": 141.6,
+              "100": 185.7
+            },
+            "p50_ms": 36.7,
+            "p99_ms": 111.0,
+            "p50_ms_runs": [
+              35.8,
+              36.7,
+              42.5
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 0.28,
+            "cpu_by_service": {
+              "meilisearch": 0.12,
+              "mysql": 0.08,
+              "nginx": 0.02,
+              "redis-server": 0.01,
+              "unit3d-api": 0.05
+            },
+            "memory_mb": {
+              "meilisearch": 56,
+              "mysql": 4282,
+              "nginx": 15,
+              "php-fpm": 9,
+              "redis-server": 3,
+              "unit3d-api": 241,
+              "unit3d-queue": 88,
+              "unit3d-rss": 4
+            },
+            "system": {
+              "load1": {
+                "avg": 4.37,
+                "peak": 6.7
+              },
+              "cpu_pct": {
+                "avg": 5.77,
+                "peak": 13.76
+              },
+              "cpu_site_pct": {
+                "avg": 6.12,
+                "peak": 12.1
+              },
+              "memory_used_mb": {
+                "avg": 5430.77,
+                "peak": 5461
+              },
+              "swap_used_mb": {
+                "avg": 2549.6,
+                "peak": 2559
+              },
+              "disk_read_mbps": {
+                "avg": 61.65,
+                "peak": 196.45
+              },
+              "disk_write_mbps": {
+                "avg": 4.29,
+                "peak": 36.2
+              },
+              "disk_read_iops": {
+                "avg": 334.11,
+                "peak": 1671.92
+              },
+              "disk_write_iops": {
+                "avg": 205.75,
+                "peak": 3444.18
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.116,
+                  "peak": 0.288
+                },
+                "memory_mb": {
+                  "avg": 51.5,
+                  "peak": 56.5
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.08,
+                  "peak": 0.214
+                },
+                "memory_mb": {
+                  "avg": 4263.6,
+                  "peak": 4282.0
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.024,
+                  "peak": 0.075
+                },
+                "memory_mb": {
+                  "avg": 14.8,
+                  "peak": 14.9
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 8.5,
+                  "peak": 8.6
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.005,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 3.2,
+                  "peak": 3.2
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.05,
+                  "peak": 0.166
+                },
+                "memory_mb": {
+                  "avg": 214.5,
+                  "peak": 240.8
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 88.3,
+                  "peak": 88.3
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 2.6,
+                  "peak": 3.7
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 750,
+            "rate_runs": [
+              706,
+              750,
+              785
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.2,
+            "cpu_by_service": {
+              "meilisearch": 1.71,
+              "mysql": 1.19,
+              "nginx": 0.43,
+              "unit3d-api": 0.86
+            },
+            "memory_mb": {
+              "meilisearch": 89,
+              "mysql": 4350,
+              "nginx": 15,
+              "php-fpm": 7,
+              "redis-server": 1,
+              "unit3d-api": 736,
+              "unit3d-queue": 87,
+              "unit3d-rss": 3
+            },
+            "system": {
+              "load1": {
+                "avg": 13.12,
+                "peak": 15.22
+              },
+              "cpu_pct": {
+                "avg": 80.54,
+                "peak": 88.79
+              },
+              "cpu_site_pct": {
+                "avg": 88.06,
+                "peak": 95.34
+              },
+              "memory_used_mb": {
+                "avg": 5949.53,
+                "peak": 6016
+              },
+              "swap_used_mb": {
+                "avg": 2558.77,
+                "peak": 2559
+              },
+              "disk_read_mbps": {
+                "avg": 1186.26,
+                "peak": 1654.46
+              },
+              "disk_write_mbps": {
+                "avg": 5.25,
+                "peak": 11.95
+              },
+              "disk_read_iops": {
+                "avg": 4847.18,
+                "peak": 9354.44
+              },
+              "disk_write_iops": {
+                "avg": 425.45,
+                "peak": 1221.9
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 1.712,
+                  "peak": 2.179
+                },
+                "memory_mb": {
+                  "avg": 82.9,
+                  "peak": 88.9
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.192,
+                  "peak": 1.667
+                },
+                "memory_mb": {
+                  "avg": 4327.1,
+                  "peak": 4350.3
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.431,
+                  "peak": 0.512
+                },
+                "memory_mb": {
+                  "avg": 14.8,
+                  "peak": 14.8
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 7.1,
+                  "peak": 7.2
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 1.3,
+                  "peak": 1.3
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.857,
+                  "peak": 1.038
+                },
+                "memory_mb": {
+                  "avg": 679.9,
+                  "peak": 736.5
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.008
+                },
+                "memory_mb": {
+                  "avg": 86.9,
+                  "peak": 87.2
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 2.3,
+                  "peak": 3.1
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        }
+      }
+    },
+    "rss": {
+      "title": "RSS",
+      "addon": "UNIT3D RSS",
+      "peak": 16,
+      "setups": {
+        "php-default": {
+          "label": "UNIT3D",
+          "peak": {
+            "rate": 16,
+            "rate_runs": [
+              16,
+              16,
+              16
+            ],
+            "latency_ms": {
+              "50": 682.5,
+              "75": 969.7,
+              "90": 1134.6,
+              "99": 1391.6,
+              "99.9": 1563.6,
+              "100": 1600.5
+            },
+            "p50_ms": 682.5,
+            "p99_ms": 1391.6,
+            "p50_ms_runs": [
+              663.6,
+              682.5,
+              704.0
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 1.23,
+            "cpu_by_service": {
+              "meilisearch": 0.43,
+              "mysql": 0.04,
+              "nginx": 0.01,
+              "php-fpm": 0.7,
+              "redis-server": 0.05
+            },
+            "memory_mb": {
+              "meilisearch": 121,
+              "mysql": 1679,
+              "nginx": 59,
+              "php-fpm": 63,
+              "redis-server": 2085,
+              "unit3d-queue": 183
+            },
+            "system": {
+              "load1": {
+                "avg": 1.88,
+                "peak": 2.11
+              },
+              "cpu_pct": {
+                "avg": 21.41,
+                "peak": 57.43
+              },
+              "cpu_site_pct": {
+                "avg": 25.07,
+                "peak": 68.53
+              },
+              "memory_used_mb": {
+                "avg": 4757.02,
+                "peak": 5165
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 9.99,
+                "peak": 68.25
+              },
+              "disk_write_mbps": {
+                "avg": 1.54,
+                "peak": 84.75
+              },
+              "disk_read_iops": {
+                "avg": 110.59,
+                "peak": 637.2
+              },
+              "disk_write_iops": {
+                "avg": 15.13,
+                "peak": 421.29
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.426,
+                  "peak": 1.218
+                },
+                "memory_mb": {
+                  "avg": 101.4,
+                  "peak": 121.2
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.041,
+                  "peak": 0.107
+                },
+                "memory_mb": {
+                  "avg": 1678.4,
+                  "peak": 1678.6
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.011,
+                  "peak": 0.047
+                },
+                "memory_mb": {
+                  "avg": 59.0,
+                  "peak": 59.0
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.7,
+                  "peak": 1.923
+                },
+                "memory_mb": {
+                  "avg": 46.3,
+                  "peak": 62.8
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.051,
+                  "peak": 0.998
+                },
+                "memory_mb": {
+                  "avg": 1696.8,
+                  "peak": 2085.2
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 183.3,
+                  "peak": 183.3
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 49,
+            "rate_runs": [
+              44,
+              49,
+              50
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 3.84,
+            "cpu_by_service": {
+              "meilisearch": 1.5,
+              "mysql": 0.12,
+              "nginx": 0.03,
+              "php-fpm": 2.1,
+              "redis-server": 0.09
+            },
+            "memory_mb": {
+              "meilisearch": 196,
+              "mysql": 1679,
+              "nginx": 59,
+              "php-fpm": 71,
+              "redis-server": 4488,
+              "unit3d-queue": 183
+            },
+            "system": {
+              "load1": {
+                "avg": 4.97,
+                "peak": 5.03
+              },
+              "cpu_pct": {
+                "avg": 67.4,
+                "peak": 74.55
+              },
+              "cpu_site_pct": {
+                "avg": 78.7,
+                "peak": 83.07
+              },
+              "memory_used_mb": {
+                "avg": 6988.03,
+                "peak": 7572
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 323.1,
+                "peak": 799.53
+              },
+              "disk_write_mbps": {
+                "avg": 0.52,
+                "peak": 5.98
+              },
+              "disk_read_iops": {
+                "avg": 2326.37,
+                "peak": 7273.75
+              },
+              "disk_write_iops": {
+                "avg": 56.0,
+                "peak": 532.64
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 1.503,
+                  "peak": 1.823
+                },
+                "memory_mb": {
+                  "avg": 162.5,
+                  "peak": 195.7
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.116,
+                  "peak": 0.144
+                },
+                "memory_mb": {
+                  "avg": 1678.8,
+                  "peak": 1678.8
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.033,
+                  "peak": 0.066
+                },
+                "memory_mb": {
+                  "avg": 59.0,
+                  "peak": 59.0
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.101,
+                  "peak": 2.348
+                },
+                "memory_mb": {
+                  "avg": 64.8,
+                  "peak": 71.3
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.091,
+                  "peak": 0.109
+                },
+                "memory_mb": {
+                  "avg": 3856.3,
+                  "peak": 4487.5
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.003
+                },
+                "memory_mb": {
+                  "avg": 183.3,
+                  "peak": 183.3
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "php-tuner": {
+          "label": "UNIT3D + Tuner",
+          "peak": {
+            "rate": 16,
+            "rate_runs": [
+              16,
+              16,
+              16
+            ],
+            "latency_ms": {
+              "50": 604.2,
+              "75": 721.4,
+              "90": 772.6,
+              "99": 891.4,
+              "99.9": 938.5,
+              "100": 940.0
+            },
+            "p50_ms": 604.2,
+            "p99_ms": 891.4,
+            "p50_ms_runs": [
+              598.0,
+              604.2,
+              616.4
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 1.23,
+            "cpu_by_service": {
+              "meilisearch": 0.44,
+              "mysql": 0.04,
+              "nginx": 0.01,
+              "php-fpm": 0.68,
+              "redis-server": 0.05
+            },
+            "memory_mb": {
+              "meilisearch": 256,
+              "mysql": 2008,
+              "nginx": 66,
+              "php-fpm": 362,
+              "redis-server": 512,
+              "unit3d-queue": 283
+            },
+            "system": {
+              "load1": {
+                "avg": 11.45,
+                "peak": 14.8
+              },
+              "cpu_pct": {
+                "avg": 21.04,
+                "peak": 66.5
+              },
+              "cpu_site_pct": {
+                "avg": 24.72,
+                "peak": 79.44
+              },
+              "memory_used_mb": {
+                "avg": 4226.6,
+                "peak": 4278
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 3.82,
+                "peak": 22.82
+              },
+              "disk_write_mbps": {
+                "avg": 2.41,
+                "peak": 86.6
+              },
+              "disk_read_iops": {
+                "avg": 48.2,
+                "peak": 331.56
+              },
+              "disk_write_iops": {
+                "avg": 24.39,
+                "peak": 583.55
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.443,
+                  "peak": 1.51
+                },
+                "memory_mb": {
+                  "avg": 230.3,
+                  "peak": 256.5
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.042,
+                  "peak": 0.131
+                },
+                "memory_mb": {
+                  "avg": 2006.9,
+                  "peak": 2007.9
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.01,
+                  "peak": 0.057
+                },
+                "memory_mb": {
+                  "avg": 66.3,
+                  "peak": 66.3
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.683,
+                  "peak": 2.248
+                },
+                "memory_mb": {
+                  "avg": 348.9,
+                  "peak": 361.9
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.048,
+                  "peak": 0.991
+                },
+                "memory_mb": {
+                  "avg": 499.2,
+                  "peak": 512.0
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 282.6,
+                  "peak": 282.6
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 62,
+            "rate_runs": [
+              62,
+              62,
+              63
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.72,
+            "cpu_by_service": {
+              "meilisearch": 1.68,
+              "mysql": 0.16,
+              "nginx": 0.04,
+              "php-fpm": 2.72,
+              "redis-server": 0.13
+            },
+            "memory_mb": {
+              "meilisearch": 309,
+              "mysql": 2008,
+              "nginx": 66,
+              "php-fpm": 376,
+              "redis-server": 542,
+              "unit3d-queue": 283
+            },
+            "system": {
+              "load1": {
+                "avg": 24.53,
+                "peak": 25.26
+              },
+              "cpu_pct": {
+                "avg": 80.2,
+                "peak": 85.53
+              },
+              "cpu_site_pct": {
+                "avg": 94.99,
+                "peak": 99.8
+              },
+              "memory_used_mb": {
+                "avg": 4321.47,
+                "peak": 4377
+              },
+              "swap_used_mb": {
+                "avg": 268.0,
+                "peak": 268
+              },
+              "disk_read_mbps": {
+                "avg": 9.68,
+                "peak": 31.12
+              },
+              "disk_write_mbps": {
+                "avg": 4.78,
+                "peak": 83.3
+              },
+              "disk_read_iops": {
+                "avg": 181.06,
+                "peak": 511.98
+              },
+              "disk_write_iops": {
+                "avg": 36.1,
+                "peak": 1004.7
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 1.675,
+                  "peak": 1.862
+                },
+                "memory_mb": {
+                  "avg": 281.5,
+                  "peak": 308.6
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.158,
+                  "peak": 0.183
+                },
+                "memory_mb": {
+                  "avg": 2008.4,
+                  "peak": 2008.4
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.038,
+                  "peak": 0.1
+                },
+                "memory_mb": {
+                  "avg": 66.3,
+                  "peak": 66.3
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 2.724,
+                  "peak": 3.003
+                },
+                "memory_mb": {
+                  "avg": 357.9,
+                  "peak": 375.8
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.126,
+                  "peak": 1.034
+                },
+                "memory_mb": {
+                  "avg": 528.9,
+                  "peak": 542.1
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 282.6,
+                  "peak": 282.6
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-default": {
+          "label": "UNIT3D + add-on",
+          "peak": {
+            "rate": 16,
+            "rate_runs": [
+              16,
+              16,
+              16
+            ],
+            "latency_ms": {
+              "50": 21.4,
+              "75": 27.3,
+              "90": 44.0,
+              "99": 102.6,
+              "99.9": 128.6,
+              "100": 149.0
+            },
+            "p50_ms": 21.4,
+            "p99_ms": 102.6,
+            "p50_ms_runs": [
+              21.1,
+              21.4,
+              21.4
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 0.09,
+            "cpu_by_service": {
+              "meilisearch": 0.04,
+              "mysql": 0.02,
+              "nginx": 0.01,
+              "redis-server": 0.01,
+              "unit3d-rss": 0.02
+            },
+            "memory_mb": {
+              "meilisearch": 48,
+              "mysql": 4077,
+              "nginx": 61,
+              "php-fpm": 17,
+              "redis-server": 3,
+              "unit3d-api": 60,
+              "unit3d-queue": 176,
+              "unit3d-rss": 15
+            },
+            "system": {
+              "load1": {
+                "avg": 4.17,
+                "peak": 5.68
+              },
+              "cpu_pct": {
+                "avg": 2.35,
+                "peak": 9.88
+              },
+              "cpu_site_pct": {
+                "avg": 2.26,
+                "peak": 11.49
+              },
+              "memory_used_mb": {
+                "avg": 5406.28,
+                "peak": 5465
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 27.43,
+                "peak": 151.56
+              },
+              "disk_write_mbps": {
+                "avg": 0.05,
+                "peak": 1.18
+              },
+              "disk_read_iops": {
+                "avg": 144.37,
+                "peak": 807.63
+              },
+              "disk_write_iops": {
+                "avg": 9.4,
+                "peak": 238.61
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.039,
+                  "peak": 0.26
+                },
+                "memory_mb": {
+                  "avg": 43.6,
+                  "peak": 48.0
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.021,
+                  "peak": 0.143
+                },
+                "memory_mb": {
+                  "avg": 4076.8,
+                  "peak": 4076.8
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.009,
+                  "peak": 0.06
+                },
+                "memory_mb": {
+                  "avg": 61.2,
+                  "peak": 61.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 17.0,
+                  "peak": 17.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.005,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 58.7,
+                  "peak": 59.9
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.019,
+                  "peak": 0.07
+                },
+                "memory_mb": {
+                  "avg": 13.4,
+                  "peak": 15.4
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 2363,
+            "rate_runs": [
+              2360,
+              2363,
+              2395
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.68,
+            "cpu_by_service": {
+              "mysql": 1.38,
+              "nginx": 0.98,
+              "unit3d-rss": 2.32
+            },
+            "memory_mb": {
+              "meilisearch": 36,
+              "mysql": 4077,
+              "nginx": 61,
+              "php-fpm": 17,
+              "redis-server": 3,
+              "unit3d-api": 59,
+              "unit3d-queue": 176,
+              "unit3d-rss": 56
+            },
+            "system": {
+              "load1": {
+                "avg": 9.08,
+                "peak": 9.25
+              },
+              "cpu_pct": {
+                "avg": 87.18,
+                "peak": 93.71
+              },
+              "cpu_site_pct": {
+                "avg": 94.12,
+                "peak": 100.0
+              },
+              "memory_used_mb": {
+                "avg": 5449.03,
+                "peak": 5456
+              },
+              "swap_used_mb": {
+                "avg": 0.0,
+                "peak": 0
+              },
+              "disk_read_mbps": {
+                "avg": 1.45,
+                "peak": 31.76
+              },
+              "disk_write_mbps": {
+                "avg": 0.05,
+                "peak": 1.13
+              },
+              "disk_read_iops": {
+                "avg": 76.77,
+                "peak": 1981.72
+              },
+              "disk_write_iops": {
+                "avg": 9.74,
+                "peak": 234.89
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.001
+                },
+                "memory_mb": {
+                  "avg": 36.3,
+                  "peak": 36.3
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.375,
+                  "peak": 1.508
+                },
+                "memory_mb": {
+                  "avg": 4076.8,
+                  "peak": 4076.8
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.984,
+                  "peak": 1.077
+                },
+                "memory_mb": {
+                  "avg": 61.2,
+                  "peak": 61.2
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 17.0,
+                  "peak": 17.0
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 3.4,
+                  "peak": 3.4
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 58.6,
+                  "peak": 59.3
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.007
+                },
+                "memory_mb": {
+                  "avg": 175.7,
+                  "peak": 175.7
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 2.32,
+                  "peak": 2.515
+                },
+                "memory_mb": {
+                  "avg": 53.3,
+                  "peak": 55.6
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        },
+        "rust-tuner": {
+          "label": "UNIT3D + add-on + Tuner",
+          "peak": {
+            "rate": 16,
+            "rate_runs": [
+              16,
+              16,
+              16
+            ],
+            "latency_ms": {
+              "50": 20.6,
+              "75": 25.6,
+              "90": 32.2,
+              "99": 87.4,
+              "99.9": 123.6,
+              "100": 131.5
+            },
+            "p50_ms": 20.6,
+            "p99_ms": 87.4,
+            "p50_ms_runs": [
+              20.5,
+              20.6,
+              20.7
+            ],
+            "failed_pct": 0.0,
+            "queue_peak": 0,
+            "queue_drain_s": 0,
+            "queue_not_caught_up": 0,
+            "cpu_cores": 0.1,
+            "cpu_by_service": {
+              "meilisearch": 0.03,
+              "mysql": 0.03,
+              "nginx": 0.01,
+              "redis-server": 0.01,
+              "unit3d-rss": 0.02
+            },
+            "memory_mb": {
+              "meilisearch": 38,
+              "mysql": 4462,
+              "nginx": 15,
+              "php-fpm": 6,
+              "redis-server": 1,
+              "unit3d-api": 59,
+              "unit3d-queue": 85,
+              "unit3d-rss": 17
+            },
+            "system": {
+              "load1": {
+                "avg": 0.93,
+                "peak": 1.3
+              },
+              "cpu_pct": {
+                "avg": 2.15,
+                "peak": 14.24
+              },
+              "cpu_site_pct": {
+                "avg": 2.01,
+                "peak": 9.29
+              },
+              "memory_used_mb": {
+                "avg": 5407.13,
+                "peak": 5429
+              },
+              "swap_used_mb": {
+                "avg": 2530.43,
+                "peak": 2544
+              },
+              "disk_read_mbps": {
+                "avg": 19.92,
+                "peak": 151.44
+              },
+              "disk_write_mbps": {
+                "avg": 6.24,
+                "peak": 7.17
+              },
+              "disk_read_iops": {
+                "avg": 175.62,
+                "peak": 672.93
+              },
+              "disk_write_iops": {
+                "avg": 219.7,
+                "peak": 386.09
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.031,
+                  "peak": 0.249
+                },
+                "memory_mb": {
+                  "avg": 32.6,
+                  "peak": 37.8
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 0.028,
+                  "peak": 0.11
+                },
+                "memory_mb": {
+                  "avg": 4449.2,
+                  "peak": 4461.5
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 0.009,
+                  "peak": 0.081
+                },
+                "memory_mb": {
+                  "avg": 14.7,
+                  "peak": 14.7
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 6.5,
+                  "peak": 6.5
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.005,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 1.3,
+                  "peak": 1.4
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.004
+                },
+                "memory_mb": {
+                  "avg": 58.4,
+                  "peak": 59.4
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.002,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 85.1,
+                  "peak": 85.1
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 0.02,
+                  "peak": 0.114
+                },
+                "memory_mb": {
+                  "avg": 15.4,
+                  "peak": 16.6
+                }
+              }
+            },
+            "disk": "sda"
+          },
+          "max": {
+            "rate": 2361,
+            "rate_runs": [
+              2347,
+              2361,
+              2376
+            ],
+            "failed_pct": 0.0,
+            "cpu_cores": 4.66,
+            "cpu_by_service": {
+              "mysql": 1.36,
+              "nginx": 1.0,
+              "unit3d-rss": 2.3
+            },
+            "memory_mb": {
+              "meilisearch": 26,
+              "mysql": 4457,
+              "nginx": 15,
+              "php-fpm": 6,
+              "redis-server": 1,
+              "unit3d-api": 56,
+              "unit3d-queue": 84,
+              "unit3d-rss": 55
+            },
+            "system": {
+              "load1": {
+                "avg": 10.65,
+                "peak": 11.25
+              },
+              "cpu_pct": {
+                "avg": 86.36,
+                "peak": 92.24
+              },
+              "cpu_site_pct": {
+                "avg": 93.51,
+                "peak": 100.0
+              },
+              "memory_used_mb": {
+                "avg": 5470.5,
+                "peak": 5494
+              },
+              "swap_used_mb": {
+                "avg": 2536.17,
+                "peak": 2541
+              },
+              "disk_read_mbps": {
+                "avg": 0.98,
+                "peak": 10.61
+              },
+              "disk_write_mbps": {
+                "avg": 6.19,
+                "peak": 6.69
+              },
+              "disk_read_iops": {
+                "avg": 75.99,
+                "peak": 127.52
+              },
+              "disk_write_iops": {
+                "avg": 216.91,
+                "peak": 323.32
+              }
+            },
+            "services": {
+              "meilisearch": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 25.7,
+                  "peak": 25.7
+                }
+              },
+              "mysql": {
+                "cpu_cores": {
+                  "avg": 1.357,
+                  "peak": 1.476
+                },
+                "memory_mb": {
+                  "avg": 4453.1,
+                  "peak": 4456.9
+                }
+              },
+              "nginx": {
+                "cpu_cores": {
+                  "avg": 1.0,
+                  "peak": 1.087
+                },
+                "memory_mb": {
+                  "avg": 14.8,
+                  "peak": 14.8
+                }
+              },
+              "php-fpm": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.0
+                },
+                "memory_mb": {
+                  "avg": 6.5,
+                  "peak": 6.5
+                }
+              },
+              "redis-server": {
+                "cpu_cores": {
+                  "avg": 0.004,
+                  "peak": 0.006
+                },
+                "memory_mb": {
+                  "avg": 1.3,
+                  "peak": 1.3
+                }
+              },
+              "unit3d-api": {
+                "cpu_cores": {
+                  "avg": 0.0,
+                  "peak": 0.009
+                },
+                "memory_mb": {
+                  "avg": 55.2,
+                  "peak": 55.9
+                }
+              },
+              "unit3d-queue": {
+                "cpu_cores": {
+                  "avg": 0.001,
+                  "peak": 0.005
+                },
+                "memory_mb": {
+                  "avg": 84.5,
+                  "peak": 84.5
+                }
+              },
+              "unit3d-rss": {
+                "cpu_cores": {
+                  "avg": 2.301,
+                  "peak": 2.489
+                },
+                "memory_mb": {
+                  "avg": 53.0,
+                  "peak": 54.7
+                }
+              }
+            },
+            "disk": "sda"
+          }
+        }
+      }
+    }
+  },
+  "data": {
+    "users": 30004,
+    "torrents": 250001,
+    "peers": 1501401,
+    "history": 9995558,
+    "files": 5979660,
+    "apikeys": 29006,
+    "rss": 24052,
+    "peers_active": 1501401
+  },
+  "measured": {
+    "from": "2026-12-23T03:54:39Z",
+    "to": "2026-12-23T05:41:13Z"
+  }
+}

@@ -1,0 +1,374 @@
+---
+// One kind of request, every setup a row: how many a second it answers flat out (the bar), the CPU
+// and memory that took, and how fast it answered at the rate every setup was given. Every number
+// is printed, so the table is its own text version; the breakdowns open on hover and focus. Under
+// it, the server and data it was measured on.
+import { cores, count, memory, ms, rows, serviceName, setupName, specs, type Benchmark, type Setup } from '../lib/benchmarks';
+
+interface Props {
+    benchmark: Benchmark;
+    /** The rows the page is about, in colour; the rest in grey. All of them when left out. */
+    highlight?: 'addon' | 'tuner';
+    /** h2 on the benchmarks page, h3 inside a product page's section. */
+    heading?: 'h2' | 'h3';
+}
+
+const { benchmark: b, highlight, heading: Heading = 'h2' } = Astro.props;
+const top = Math.max(...b.setups.map((s) => s.max?.rate ?? 0));
+const unit = b.kind === 'announce' ? 'announces' : 'requests';
+const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+const lit = (s: Setup) => !highlight || (highlight === 'addon' ? s.addon : s.tuner);
+// Below nine tenths of the rate it was given, a setup fell behind: it answers what it can.
+const behind = (s: Setup) => s.peak !== undefined && s.peak.rate < b.peakRate * 0.9;
+
+const server = specs[0];
+const version = (v: string) => v.split('-')[0];
+---
+
+<figure class="bench">
+    <figcaption class="bench__head">
+        <Heading class="bench__title">{b.title}</Heading>
+        <p class="bench__sub">
+            {`${capital(unit)} answered a second flat out, and how fast each was answered at ${count(b.peakRate)} a second.`}
+        </p>
+    </figcaption>
+    <table class="bench__table">
+        <thead>
+            <tr>
+                <th scope="col">Setup</th>
+                <th scope="col" class="bench__rate-head">{capital(unit)} a second</th>
+                <th scope="col" class="num">CPU cores</th>
+                <th scope="col" class="num">Memory</th>
+                <th scope="col" class="num">At {count(b.peakRate)}/s</th>
+            </tr>
+        </thead>
+        <tbody>
+            {
+                b.setups.map((s) => (
+                    <tr class:list={['bench__row', { 'is-dim': !lit(s) }]}>
+                        <th scope="row" class="bench__setup">
+                            {setupName(b, s)}
+                        </th>
+                        <td class="bench__rate">
+                            {s.max ? (
+                                <span class="bench__track">
+                                    <span class="bench__bar" style={`width: max(3px, ${((s.max.rate / top) * 100).toFixed(2)}%)`} />
+                                    <span class="bench__value">{count(s.max.rate)}</span>
+                                </span>
+                            ) : (
+                                <span class="bench__pending">Running</span>
+                            )}
+                        </td>
+                        <td class="num">
+                            {s.max && (
+                                <span class="tip" tabindex="0">
+                                    {cores(s.cpu)}
+                                    <span class="tip__box" role="tooltip">
+                                        <span class="tip__title">CPU cores busy, of 5</span>
+                                        {s.cpuByService.map(([service, v]) => (
+                                            <span class="tip__row">
+                                                <span>{serviceName(service)}</span>
+                                                <b>{cores(v)}</b>
+                                            </span>
+                                        ))}
+                                    </span>
+                                </span>
+                            )}
+                        </td>
+                        <td class="num">
+                            {s.max && (
+                                <span class="tip" tabindex="0">
+                                    {memory(s.mysqlMb + s.otherMb)}
+                                    <span class="bench__note">MySQL {memory(s.mysqlMb)}</span>
+                                    <span class="tip__box" role="tooltip">
+                                        <span class="tip__title">Memory in use</span>
+                                        {s.memoryByService.map(([service, v]) => (
+                                            <span class="tip__row">
+                                                <span>{serviceName(service)}</span>
+                                                <b>{memory(v)}</b>
+                                            </span>
+                                        ))}
+                                    </span>
+                                </span>
+                            )}
+                        </td>
+                        <td class="num" data-label={`At ${count(b.peakRate)}/s`}>
+                            {s.peak && (
+                                <span class="tip" tabindex="0">
+                                    {ms(s.peak.p50_ms)}
+                                    <span class="bench__note">{behind(s) ? `fell behind: ${count(s.peak.rate)}/s` : 'median'}</span>
+                                    <span class="tip__box tip__box--end" role="tooltip">
+                                        <span class="tip__title">At {count(b.peakRate)} a second</span>
+                                        <span class="tip__row">
+                                            <span>Answered a second</span>
+                                            <b>{count(s.peak.rate)}</b>
+                                        </span>
+                                        <span class="tip__row">
+                                            <span>Median</span>
+                                            <b>{ms(s.peak.p50_ms)}</b>
+                                        </span>
+                                        <span class="tip__row">
+                                            <span>Slowest 1%</span>
+                                            <b>{ms(s.peak.p99_ms)}</b>
+                                        </span>
+                                    </span>
+                                </span>
+                            )}
+                        </td>
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+    {
+        server && rows && (
+            <p class="bench__server">
+                Measured on a {server.hardware.cores}-core, {memory(server.hardware.memory_mb)} {server.hardware.virtualization.toUpperCase()} VPS
+                with {server.software.os} and MySQL {version(server.software.mysql)}, holding {count(rows.users)} users,{' '}
+                {count(rows.torrents)} torrents, {count(rows.peers)} peers and {count(rows.history)} history rows.
+            </p>
+        )
+    }
+</figure>
+
+<style>
+    .bench {
+        margin: 0;
+        padding: 24px 26px 18px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+    }
+
+    .bench__head {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 18px;
+    }
+
+    .bench__title {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .bench__sub {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .bench__table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .bench__table th,
+    .bench__table td {
+        padding: 10px 0;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .bench__table thead th {
+        padding-top: 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--dim);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .bench__table tbody tr + tr > * {
+        border-top: 1px solid rgb(255 255 255 / 0.04);
+    }
+
+    .bench__table .num {
+        width: 124px;
+        padding-left: 16px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .bench__setup {
+        width: 210px;
+        padding-right: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .bench__track {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bench__bar {
+        flex: none;
+        max-width: calc(100% - 64px);
+        height: 14px;
+        border-radius: 0 4px 4px 0;
+        background: var(--brand-1);
+    }
+
+    .bench__value {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bench__pending {
+        color: var(--dim);
+        font-style: italic;
+    }
+
+    .bench__note {
+        display: block;
+        color: var(--dim);
+        font-size: 12px;
+    }
+
+    .is-dim .bench__bar {
+        background: #39445c;
+    }
+
+    .is-dim .bench__setup,
+    .is-dim .bench__value,
+    .is-dim .num {
+        color: var(--muted);
+    }
+
+    .bench__server {
+        margin-top: 14px;
+        padding: 14px 0 4px;
+        border-top: 1px solid var(--border);
+        color: var(--dim);
+        font-size: 13px;
+    }
+
+    .bench__row:hover > * {
+        background: rgb(255 255 255 / 0.02);
+    }
+
+    /* A breakdown over a number, on hover and keyboard focus */
+    .tip {
+        position: relative;
+        display: inline-block;
+        border-radius: 6px;
+        cursor: default;
+    }
+
+    .tip__box {
+        position: absolute;
+        right: -10px;
+        bottom: calc(100% + 8px);
+        z-index: 5;
+        display: none;
+        min-width: 200px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: #0a0f18;
+        box-shadow: var(--shadow);
+        text-align: left;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .tip:hover .tip__box,
+    .tip:focus .tip__box {
+        display: block;
+    }
+
+    .tip__title {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--dim);
+        font-size: 12px;
+    }
+
+    .tip__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        color: var(--muted);
+    }
+
+    .tip__row b {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+        .bench {
+            padding: 20px 18px 12px;
+        }
+
+        .bench__table thead {
+            display: none;
+        }
+
+        .bench__table tbody,
+        .bench__table tr {
+            display: block;
+        }
+
+        .bench__table tr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 12px 0;
+        }
+
+        .bench__table tbody tr + tr > * {
+            border-top: 0;
+        }
+
+        .bench__table tbody tr + tr {
+            border-top: 1px solid rgb(255 255 255 / 0.05);
+        }
+
+        .bench__table th,
+        .bench__table td {
+            padding: 0;
+        }
+
+        .bench__setup,
+        .bench__rate {
+            grid-column: 1 / -1;
+        }
+
+        .bench__rate {
+            margin: 6px 0 10px;
+        }
+
+        .bench__table .num {
+            width: auto;
+            padding: 0;
+            text-align: left;
+        }
+
+        .bench__table .num::before {
+            display: block;
+            color: var(--dim);
+            font-size: 11.5px;
+        }
+
+        .bench__table .num:nth-child(3)::before {
+            content: 'CPU cores';
+        }
+
+        .bench__table .num:nth-child(4)::before {
+            content: 'Memory';
+        }
+
+        .bench__table .num:nth-child(5)::before {
+            content: attr(data-label);
+        }
+
+        .tip__box {
+            right: auto;
+            left: -10px;
+        }
+    }
+</style>

@@ -6,6 +6,8 @@ import Cover from '../../components/Cover.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import PriceTag from '../../components/PriceTag.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import BenchChart from '../../components/BenchChart.astro';
+import { benchmark, benchmarks } from '../../lib/benchmarks';
 import { CONTACT, href } from '../../lib/paths';
 import { bySection, store, type Item } from '../../lib/store';
 
@@ -34,6 +36,10 @@ const INCLUDED: Record<string, { icon: IconName; text: string }> = {
     github_repository: { icon: 'github', text: 'GitHub repository access' },
 };
 const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ?? []);
+
+// The add-ons show their own kind of request; Tuner shows all three.
+const own = item.addon ? benchmark(item.addon) : undefined;
+const measured = item.addon === 'tuner' ? benchmarks : own ? [own] : [];
 ---
 
 <Base title={item.title} description={item.tagline} image={item.cover}>
@@ -135,6 +141,17 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
                         </p>
                     </aside>
                 </div>
+
+                {
+                    measured.length > 0 && (
+                        <section class="pd-bench" aria-labelledby="benchmarks">
+                            <h2 id="benchmarks" class="pd-label">Benchmarks</h2>
+                            {measured.map((b) => (
+                                <BenchChart benchmark={b} highlight={item.addon === 'tuner' ? 'tuner' : 'addon'} heading="h3" />
+                            ))}
+                        </section>
+                    )
+                }
             </div>
         </div>
     </div>
@@ -308,6 +325,13 @@ const included = [...new Set(item.benefits)].flatMap((type) => INCLUDED[type] ??
         flex-direction: column;
         gap: 14px;
         padding: 24px 28px;
+    }
+
+    .pd-bench {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 12px;
     }
 
     .pd-label {
